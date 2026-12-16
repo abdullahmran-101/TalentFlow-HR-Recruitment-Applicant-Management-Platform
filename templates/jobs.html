@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Open jobs{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Open jobs</span>
+    <h1>Roles at HexaClicks</h1>
+    <p class="lead-sm">Every role lists what you will do, what we look for and the skills that matter, so you can apply with confidence.</p>
+    <form method="get" class="filterbar" role="search">
+      <div class="search"><label class="sr" for="q" style="position:absolute;left:-999px">Search jobs</label><input class="field" id="q" name="q" type="search" value="{{ q }}" placeholder="Search roles"></div>
+      <div class="seg" aria-label="Filter by team">
+        <a href="{% url 'jobs' %}{% if q %}?q={{ q|urlencode }}{% endif %}" class="{% if not dept %}on{% endif %}">All teams</a>
+        {% for d in departments %}<a href="?department={{ d|urlencode }}{% if q %}&q={{ q|urlencode }}{% endif %}" class="{% if dept == d %}on{% endif %}">{{ d }}</a>{% endfor %}
+      </div>
+    </form>
+  </div>
+</section>
+<section class="wrap section" style="padding-top:2rem">
+  <p class="muted sm">{{ jobs|length }} open role{{ jobs|length|pluralize }}</p>
+  {% for j in jobs %}
+  <article class="card job-row rise">
+    <span class="job-ico" aria-hidden="true">{{ j.title|slice:":1" }}</span>
+    <div>
+      <h3 style="margin:0 0 .2rem"><a href="{% url 'job_detail' j.slug %}" style="color:var(--ink);text-decoration:none">{{ j.title }}</a></h3>
+      <p class="muted" style="margin:0 0 .5rem">{{ j.summary }}</p>
+      <div class="tags"><span class="tag tag-green">{{ j.department }}</span><span class="tag">{{ j.location }}</span><span class="tag">{{ j.work_mode }}</span><span class="tag">{{ j.get_job_type_display }}</span><span class="tag">{{ j.min_experience }}+ yrs experience</span></div>
+    </div>
+    <div class="row-actions"><a class="btn btn-sm btn-ghost" href="{% url 'job_detail' j.slug %}">View details</a><a class="btn btn-sm" href="{% url 'apply' %}?position={{ j.title|urlencode }}">Apply</a></div>
+  </article>
+  {% empty %}
+  <div class="card empty"><p>No roles match your search.</p><a class="btn btn-sm" href="{% url 'jobs' %}">Clear filters</a></div>
+  {% endfor %}
+</section>
+{% endblock %}

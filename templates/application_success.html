@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Application received{% endblock %}
+{% block content %}
+<section class="wrap narrow section">
+  <div class="card success">
+    <div class="hex-badge" aria-hidden="true">&#10003;</div>
+    <h1 class="h1-sm">Thank you for applying to HexaClicks!</h1>
+    <p>Your application for <strong>{{ application.position }}</strong> has been received successfully.</p>
+    <p class="refbox">Application Reference<strong>{{ application.application_reference }}</strong></p>
+    <p>Keep this reference. You can use it to <a href="{% url 'track' %}?reference={{ application.application_reference }}">track your application</a>.</p>
+    {% if application.acknowledgement_status == 'sent' %}
+      <p>We have sent an acknowledgement email to the address you provided.</p>
+    {% elif application.acknowledgement_status == 'failed' %}
+      <p>Your application is safely stored. We could not send the acknowledgement email just now; the recruitment team will resend it.</p>
+    {% else %}
+      <p>Your acknowledgement is being prepared. If you do not hear from us, contact HR on <a href="tel:{{ HR_PHONE|cut:' ' }}">{{ HR_PHONE }}</a> and quote your reference.</p>
+    {% endif %}
+    <div class="actions" style="margin:0"><a class="btn" href="{% url 'jobs' %}">Browse more jobs</a><a class="btn btn-ghost" href="{% url 'careers' %}">Back to careers</a></div>
+  </div>
+</section>
+{% endblock %}

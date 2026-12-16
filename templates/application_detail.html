@@ -1,0 +1,115 @@
+{% extends "base_hr.html" %}{% load static hc %}
+{% block title %}{{ application.application_reference }}{% endblock %}
+{% block hrhead %}
+<div class="topbar" style="display:block">
+  <a class="back" href="{% url 'hr_dashboard' %}">&larr; Back to dashboard</a>
+  <div class="dash-head" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:.5rem">
+    <div class="id-head"><span class="avatar avatar-lg">{{ application.full_name|initials }}</span>
+      <div><h1>{{ application.full_name }}</h1>
+        <p>{{ application.application_reference }} &middot; {{ application.position }} &middot; applied {{ application.created_at|date:"j M Y, H:i" }}</p></div></div>
+    <div class="row-actions"><span class="badge badge-lg badge-{{ application.application_status }}">{{ application.get_application_status_display }}</span>
+      <a class="btn btn-sm" href="{% url 'hr_compose_email' application.pk %}">Email applicant</a></div>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="detail-grid">
+  <div class="stack">
+    <section class="card score-card" aria-labelledby="score-h">
+      <div style="text-align:center">
+        <div class="ring ring-lg ring-{{ application.match_score|band }}" style="--v:{{ application.match_score|default:0 }}"><span>{% if application.match_score is None %}&ndash;{% else %}{{ application.match_score }}<small>%</small>{% endif %}</span></div>
+        <div class="band band-{{ application.match_score|band }}" style="margin-top:.6rem">{{ application.match_score|band_label }}</div>
+      </div>
+      <div>
+        <div class="card-head" style="margin-bottom:.6rem"><h2 id="score-h">Match against {{ application.position }}</h2>
+          <form method="post">{% csrf_token %}<input type="hidden" name="action" value="rescore"><button class="linkbtn sm">Recalculate</button></form></div>
+        {% if breakdown %}
+        <div class="crit">
+          <div class="crit-row"><div class="top"><b>Skills</b><span>{{ breakdown.skills.points }} / {{ breakdown.skills.max }}</span></div><div class="meter"><i style="width:{{ breakdown.skills.points|pct:breakdown.skills.max }}%"></i></div></div>
+          <div class="crit-row"><div class="top"><b>Experience</b><span>{{ breakdown.experience.have }} yr{{ breakdown.experience.have|pluralize }} vs {{ breakdown.experience.need }}+ needed &middot; {{ breakdown.experience.points }} / {{ breakdown.experience.max }}</span></div><div class="meter"><i style="width:{{ breakdown.experience.points|pct:breakdown.experience.max }}%"></i></div></div>
+          <div class="crit-row"><div class="top"><b>Qualification</b><span>{{ breakdown.qualification.have }} vs {{ breakdown.qualification.need }} &middot; {{ breakdown.qualification.points }} / {{ breakdown.qualification.max }}</span></div><div class="meter"><i style="width:{{ breakdown.qualification.points|pct:breakdown.qualification.max }}%"></i></div></div>
+        </div>
+        {% else %}<p class="muted">No job with this title exists to score against.</p>{% endif %}
+      </div>
+      {% if breakdown %}
+      <div class="skills-split" style="grid-column:1/-1">
+        <div><h4>Matched skills</h4><div class="chips">{% for s in breakdown.skills.matched %}<span class="chip chip-ok">{{ s }}</span>{% empty %}<span class="muted sm">None of the required skills were found.</span>{% endfor %}</div></div>
+        {% if breakdown.skills.missing %}<div><h4>Not found</h4><div class="chips">{% for s in breakdown.skills.missing %}<span class="chip chip-miss">{{ s }}</span>{% endfor %}</div></div>{% endif %}
+        <p class="muted xs" style="margin:0">Rule-based and advisory: 60% skills, 25% experience, 15% qualification. It does not decide anything; HR reviews every application.{% if job %} <a href="{% url 'job_detail' job.slug %}">View job description</a>.{% endif %}</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Candidate</h2></div>
+      <dl class="dl">
+        <dt>Email</dt><dd>{{ application.email }}</dd>
+        <dt>Phone</dt><dd>{{ application.phone }}</dd>
+        <dt>City</dt><dd>{{ application.city }}</dd>
+        <dt>LinkedIn</dt><dd>{% if application.linkedin_url %}<a href="{{ application.linkedin_url }}" rel="noopener noreferrer nofollow" target="_blank">{{ application.linkedin_url }}</a>{% else %}Not provided{% endif %}</dd>
+        <dt>Experience</dt><dd>{{ application.experience }} year{{ application.experience|pluralize }}</dd>
+        <dt>Qualification</dt><dd>{{ application.get_qualification_display }}</dd>
+        <dt>Skills</dt><dd class="chips">{% for s in application.skills_list %}<span class="chip">{{ s }}</span>{% endfor %}</dd>
+        <dt>CV / resume</dt><dd>{% if application.resume %}<a href="{% url 'hr_resume' application.pk %}">Download file</a>{% else %}Not uploaded{% endif %}</dd>
+        <dt>Consent</dt><dd>Given {{ application.consent_at|date:"j M Y, H:i" }}</dd>
+      </dl>
+    </section>
+
+    <section class="card"><div class="card-head"><h2>Introduction</h2></div><p class="prewrap" style="margin:0">{{ application.introduction }}</p>
+      {% if application.cover_letter %}<h3>Cover letter</h3><p class="prewrap" style="margin:0">{{ application.cover_letter }}</p>{% endif %}</section>
+
+    <section class="card">
+      <div class="card-head"><h2>Emails to applicant</h2><a class="btn btn-sm" href="{% url 'hr_compose_email' application.pk %}">Draft new email</a></div>
+      <p style="margin:0 0 .4rem"><span class="badge badge-ack-{{ application.acknowledgement_status }}">Acknowledgement: {{ application.get_acknowledgement_status_display }}</span>
+        {% if application.acknowledgement_source %}<span class="muted sm"> &middot; {% if application.acknowledgement_source == 'ai' %}AI-assisted wording{% else %}standard wording{% endif %}</span>{% endif %}</p>
+      {% if application.acknowledgement_status == 'draft' and not real_delivery %}<p class="muted sm">Email backend is console/draft mode: messages are generated and printed, not delivered.</p>{% endif %}
+      {% if application.acknowledgement_error %}<div class="msg msg-error">Last error: {{ application.acknowledgement_error }}</div>{% endif %}
+      {% if application.acknowledgement_sent_at %}<p class="muted sm">Acknowledgement sent {{ application.acknowledgement_sent_at|date:"j M Y, H:i" }}</p>{% endif %}
+      {% if emails %}<div class="mini-mail">{% for e in emails %}<a href="{% url 'hr_compose_email' application.pk %}?draft={{ e.pk }}"><span><b>{{ e.subject }}</b><span class="muted xs">{{ e.get_kind_display }} &middot; {{ e.created_at|date:"j M, H:i" }}</span></span><span class="badge badge-em-{{ e.status }}">{{ e.get_status_display }}</span></a>{% endfor %}</div>
+      {% else %}<p class="muted sm" style="margin:.4rem 0 0">No manual emails yet. Draft one for a status update, an interview invitation or a reply.</p>{% endif %}
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Update status</h2></div>
+      {% if application.is_terminal %}
+        <p class="muted">This application is {{ application.get_application_status_display|lower }} and can no longer be changed.</p>
+      {% else %}
+      <form method="post" class="form">{% csrf_token %}
+        <input type="hidden" name="action" value="status">
+        <div class="fgroup"><label for="st">New status</label>
+          <select class="field" id="st" name="status">{% for v, l in statuses %}{% if v != application.application_status %}<option value="{{ v }}">{{ l }}</option>{% endif %}{% endfor %}</select></div>
+        <div class="fgroup"><label for="note">Note (optional)</label><input class="field" id="note" name="note" maxlength="300"></div>
+        <button class="btn btn-sm" type="submit" id="status-btn">Update status</button>
+      </form>
+      {% endif %}
+      <h3>History</h3>
+      <ul class="timeline">
+        {% for c in application.status_changes.all %}
+        <li><strong>{% if c.from_status %}{{ c.from_status|nice }} &rarr; {% endif %}{{ c.to_status|nice }}</strong>
+          <span class="muted xs">{{ c.changed_at|date:"j M Y, H:i" }}{% if c.changed_by %} &middot; {{ c.changed_by }}{% endif %}</span>
+          {% if c.note %}<span class="sm">{{ c.note }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Internal notes</h2></div>
+      <p class="muted sm">Visible to HR only. Never shown to candidates.</p>
+      <form method="post" class="form">{% csrf_token %}
+        <input type="hidden" name="action" value="notes">
+        <textarea class="field" name="hr_notes" rows="5" aria-label="Internal notes">{{ application.hr_notes }}</textarea>
+        <button class="btn btn-sm btn-ghost" type="submit">Save notes</button>
+      </form>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>HR notification</h2></div>
+      {% for n in application.notifications.all %}
+        <p style="margin:0 0 .3rem">{{ n.get_delivery_status_display }} <span class="muted sm">{{ n.created_at|date:"j M Y, H:i" }}</span></p>
+        {% if n.delivery_error %}<p class="err sm">{{ n.delivery_error }}</p>{% endif %}
+      {% empty %}<p class="muted" style="margin:0">No notification recorded.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

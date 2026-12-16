@@ -1,0 +1,17 @@
+Dear {{ application.full_name }},
+
+Thank you for applying for the {{ application.position }} position at HexaClicks.
+
+We have successfully received your application.
+
+Your application reference number is {{ application.application_reference }}.
+
+What happens next:
+- Our recruitment team will review your application.
+- If your profile matches the role, we will contact you using the email address or phone number you provided.
+- You can check your application status at any time using your reference number at {{ track_url }}.
+
+We appreciate your interest in joining HexaClicks.
+
+Best regards,
+HexaClicks Recruitment Team

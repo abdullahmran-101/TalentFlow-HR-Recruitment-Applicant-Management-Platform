@@ -1,0 +1,8 @@
+New application received
+
+Candidate: {{ application.full_name }}
+Position: {{ application.position }}
+Reference: {{ application.application_reference }}
+Submitted: {{ submitted_at }}
+
+Review the application: {{ review_url }}

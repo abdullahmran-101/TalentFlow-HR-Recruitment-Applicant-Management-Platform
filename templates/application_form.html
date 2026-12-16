@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Apply{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap narrow" style="margin-inline:auto">
+  <span class="eyebrow">Application</span>
+  <h1 class="h1-sm" style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Apply to HexaClicks</h1>
+  <p class="lead-sm" style="margin:0">Fields marked <span class="req">*</span> are required. Please use accurate details; we contact you using them.</p>
+</div></section>
+<section class="wrap narrow section" style="padding-top:1.6rem">
+  {% if job %}<div class="applying-to"><span class="job-ico" aria-hidden="true">{{ job.title|slice:":1" }}</span><div><span class="muted xs">You are applying for</span><b>{{ job.title }}</b><span class="sm muted">{{ job.department }} &middot; {{ job.location }} &middot; <a href="{% url 'job_detail' job.slug %}">View job description</a></span></div></div>{% endif %}
+  {% if form.non_field_errors %}<div class="msg msg-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+  {% if form.errors and not form.non_field_errors %}<div class="msg msg-error" role="alert">Some details need fixing. Check the highlighted fields below.</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="card form" id="apply-form" novalidate style="padding:2rem">
+    {% csrf_token %}
+    <fieldset>
+      <legend><span class="n">1</span>Personal information</legend>
+      <div class="grid2">
+        {% include "_field.html" with field=form.full_name %}
+        {% include "_field.html" with field=form.email %}
+        {% include "_field.html" with field=form.phone %}
+        {% include "_field.html" with field=form.city %}
+      </div>
+      {% include "_field.html" with field=form.linkedin_url %}
+    </fieldset>
+    <fieldset>
+      <legend><span class="n">2</span>Application information</legend>
+      <div class="grid2">
+        {% include "_field.html" with field=form.position %}
+        {% include "_field.html" with field=form.experience %}
+      </div>
+      {% include "_field.html" with field=form.qualification %}
+      {% include "_field.html" with field=form.skills %}
+      {% include "_field.html" with field=form.introduction %}
+      <p class="counter" data-for="id_introduction" data-min="30" data-max="1000"></p>
+      {% include "_field.html" with field=form.cover_letter %}
+      {% include "_field.html" with field=form.resume %}
+    </fieldset>
+    <div class="fgroup consent{% if form.consent.errors %} has-error{% endif %}">
+      <label class="check"><input type="checkbox" name="consent" id="id_consent" {% if form.consent.value %}checked{% endif %}>
+        <span>I consent to HexaClicks storing and processing the information above to handle my job application. <span class="req">*</span></span></label>
+      {% if form.consent.errors %}<p class="hint"><span class="err" role="alert">{{ form.consent.errors.0 }}</span></p>{% endif %}
+    </div>
+    <button type="submit" class="btn btn-lg btn-block" id="submit-btn">Submit application</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/application.js' %}"></script>{% endblock %}

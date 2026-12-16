@@ -1,0 +1,23 @@
+{% extends "base_hr.html" %}{% load hc %}
+{% block title %}Jobs{% endblock %}
+{% block hrhead %}
+<div class="topbar"><div><h1>Jobs</h1><p>Open and close roles. Candidates only see open roles. Descriptions and required skills (used for scoring) are edited in the admin.</p></div>
+  <div class="row-actions"><a class="btn btn-sm btn-ghost" href="/django-admin/recruitment/job/">Edit descriptions</a><a class="btn btn-sm" href="/django-admin/recruitment/job/add/">New job</a></div></div>
+{% endblock %}
+{% block content %}
+<div class="card card-pad-0">
+  {% for r in rows %}
+  <div class="jm-row">
+    <div><b>{{ r.job.title }}</b><br><span class="muted sm">{{ r.job.department }} &middot; {{ r.job.location }} &middot; needs {{ r.job.min_experience }}+ yrs</span>
+      <div class="chips" style="margin-top:.4rem">{% for s in r.job.skills_list|slice:":4" %}<span class="chip">{{ s }}</span>{% endfor %}</div></div>
+    <div class="jm-num"><strong>{{ r.n }}</strong><small>Applicants</small></div>
+    <div class="jm-num"><strong>{% if r.avg is None %}&ndash;{% else %}{{ r.avg }}%{% endif %}</strong><small>Avg. match</small></div>
+    <span class="badge badge-{% if r.job.is_active %}open{% else %}closed{% endif %}">{% if r.job.is_active %}Open{% else %}Closed{% endif %}</span>
+    <div class="row-actions">
+      <a class="btn btn-sm btn-ghost" href="{% url 'hr_dashboard' %}?position={{ r.job.title|urlencode }}&sort=score">Candidates</a>
+      <form method="post">{% csrf_token %}<input type="hidden" name="job" value="{{ r.job.pk }}"><button class="btn btn-sm btn-ghost">{% if r.job.is_active %}Close{% else %}Reopen{% endif %}</button></form>
+    </div>
+  </div>
+  {% empty %}<div class="empty"><p>No jobs yet.</p><a class="btn btn-sm" href="/django-admin/recruitment/job/add/">Create the first job</a></div>{% endfor %}
+</div>
+{% endblock %}

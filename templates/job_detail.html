@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'careers' %}">Home</a> / <a href="{% url 'jobs' %}">Open jobs</a> / {{ job.title }}</nav>
+    <div class="job-head">
+      <div>
+        <span class="eyebrow">{{ job.department }}</span>
+        <h1>{{ job.title }}</h1>
+        <div class="tags"><span class="tag">{{ job.location }}</span><span class="tag">{{ job.work_mode }}</span><span class="tag">{{ job.get_job_type_display }}</span><span class="tag tag-green">{{ job.min_experience }}+ years experience</span></div>
+      </div>
+      <a class="btn btn-lg" href="{% url 'apply' %}?position={{ job.title|urlencode }}">Apply for this role</a>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="job-layout">
+    <article class="card prose" style="padding:2rem">
+      <h2>About the role</h2>
+      <p>{{ job.description }}</p>
+      <h2>What you will do</h2>
+      <ul class="checklist">{% for r in job.responsibilities_list %}<li>{{ r }}</li>{% endfor %}</ul>
+      <h2>What we look for</h2>
+      <ul class="checklist">{% for r in job.requirements_list %}<li>{{ r }}</li>{% endfor %}</ul>
+      <h2>Key skills</h2>
+      <div class="chips">{% for s in job.skills_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+    </article>
+    <aside class="sticky stack">
+      <div class="card">
+        <h2>Role summary</h2>
+        <dl class="facts">
+          <div><dt>Team</dt><dd>{{ job.department }}</dd></div>
+          <div><dt>Location</dt><dd>{{ job.location }}</dd></div>
+          <div><dt>Work mode</dt><dd>{{ job.work_mode }}</dd></div>
+          <div><dt>Type</dt><dd>{{ job.get_job_type_display }}</dd></div>
+          <div><dt>Experience</dt><dd>{{ job.min_experience }}+ years</dd></div>
+          <div><dt>Education</dt><dd>{{ job.get_min_qualification_display }}</dd></div>
+        </dl>
+        <a class="btn btn-block" href="{% url 'apply' %}?position={{ job.title|urlencode }}">Apply now</a>
+        <p class="muted xs" style="margin:.8rem 0 0;text-align:center">Takes about 5 minutes. You get a tracking reference instantly.</p>
+      </div>
+    </aside>
+  </div>
+  {% if others %}
+  <div class="sec-head" style="margin-top:2rem"><div><span class="eyebrow">More roles</span><h2>Also hiring</h2></div></div>
+  <div class="jobs-grid">
+    {% for j in others %}
+    <a class="card job-card" href="{% url 'job_detail' j.slug %}"><div class="job-top"><span class="job-ico">{{ j.title|slice:":1" }}</span><div><span class="eyebrow" style="font-size:.7rem">{{ j.department }}</span><h3>{{ j.title }}</h3></div></div><p>{{ j.summary }}</p><div class="go">View role <span>&rarr;</span></div></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

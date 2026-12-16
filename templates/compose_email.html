@@ -1,0 +1,55 @@
+{% extends "base_hr.html" %}{% load static hc %}
+{% block title %}Email {{ application.full_name }}{% endblock %}
+{% block hrhead %}
+<div class="topbar" style="display:block">
+  <a class="back" href="{% url 'hr_application_detail' application.pk %}">&larr; Back to {{ application.full_name }}</a>
+  <h1 style="margin-top:.4rem">Draft email to applicant</h1>
+  <p>Pick a starting point, edit it freely, then save a draft or send. Nothing is sent until you press Send.</p>
+</div>
+{% endblock %}
+{% block content %}
+<div class="compose-grid">
+  <form method="post" class="card" id="compose-form">
+    {% csrf_token %}
+    <input type="hidden" name="record" value="{{ record.pk|default:'' }}">
+    <input type="hidden" name="source" value="{{ source }}">
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <div class="fgroup"><label for="kind">Email type</label>
+      <div class="seg" role="group" aria-label="Email type">
+        {% for v, l in kinds %}<button type="submit" name="action" value="template:{{ v }}" class="{% if v == kind %}on{% endif %}">{{ l }}</button>{% endfor %}
+      </div>
+      <p class="hint">Choosing a type loads its template and replaces the text below.</p>
+    </div>
+    <div class="to-row"><span>To</span><b>{{ application.full_name }} &lt;{{ application.email }}&gt;</b></div>
+    <div class="fgroup" style="margin-top:1rem"><label for="subject">Subject</label><input class="field" id="subject" name="subject" maxlength="200" value="{{ subject }}"></div>
+    <div class="fgroup"><label for="body">Message</label><textarea class="field editor" id="body" name="body" rows="14">{{ body }}</textarea>
+      <p class="hint">{% if source == 'ai' %}<span class="ai-note">AI-assisted wording</span> {% endif %}Text in [square brackets] is a placeholder: replace it before sending.</p></div>
+    <div class="row-actions" style="justify-content:space-between">
+      <div class="row-actions">
+        {% if ai_available %}<button class="btn btn-sm btn-ghost" name="action" value="polish">&#10024; Improve wording with AI</button>{% endif %}
+        <button class="btn btn-sm btn-ghost" name="action" value="save">Save draft</button>
+      </div>
+      <button class="btn" name="action" value="send" id="send-btn">{% if real_delivery %}Send email{% else %}Send test email (console){% endif %}</button>
+    </div>
+    {% if not real_delivery %}<p class="muted xs" style="margin:.8rem 0 0">Email backend is in console/draft mode: the message is printed, not delivered.</p>{% endif %}
+  </form>
+
+  <div class="stack">
+    <div class="mail-preview" aria-label="Email preview">
+      <div class="mail-top"><img src="{% static 'images/hexaclicks-logo.png' %}" alt="HexaClicks"><span>Live preview</span></div>
+      <div class="mail-body">
+        <p class="meta-line" style="margin:0">To: {{ application.email }}</p>
+        <h3 id="pv-subject" style="margin-top:.5rem">{{ subject }}</h3>
+        <pre id="pv-body">{{ body }}</pre>
+      </div>
+    </div>
+    <section class="card">
+      <div class="card-head"><h2>Previous emails</h2></div>
+      {% if history %}<div class="mini-mail">{% for e in history %}<a href="?draft={{ e.pk }}"><span><b>{{ e.subject }}</b><span class="muted xs">{{ e.get_kind_display }} &middot; {{ e.created_at|date:"j M, H:i" }}</span></span><span class="badge badge-em-{{ e.status }}">{{ e.get_status_display }}</span></a>{% endfor %}</div>
+      {% else %}<p class="muted sm" style="margin:0">No emails drafted for this applicant yet.</p>{% endif %}
+      {% if record and record.error %}<div class="msg msg-error" style="margin-top:.8rem">Last error: {{ record.error }}</div>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/compose.js' %}"></script>{% endblock %}

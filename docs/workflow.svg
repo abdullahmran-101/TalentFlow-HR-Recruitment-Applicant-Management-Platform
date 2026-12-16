@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="Poppins, Arial, sans-serif" font-size="13">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#90cf11"/><stop offset="1" stop-color="#3e9d2c"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3e9d2c"/></marker></defs>
+<rect width="980" height="520" fill="#fff"/>
+<g fill="#fff" stroke="#90cf11" stroke-width="2"><rect x="20" y="30" width="170" height="56" rx="12"/><rect x="230" y="30" width="170" height="56" rx="12"/><rect x="440" y="30" width="170" height="56" rx="12"/><rect x="650" y="30" width="170" height="56" rx="12"/>
+<rect x="650" y="150" width="310" height="70" rx="12"/><rect x="440" y="150" width="170" height="70" rx="12"/><rect x="230" y="150" width="170" height="70" rx="12"/>
+<rect x="20" y="290" width="190" height="56" rx="12"/><rect x="250" y="290" width="190" height="56" rx="12"/><rect x="480" y="290" width="190" height="56" rx="12"/><rect x="710" y="290" width="250" height="56" rx="12"/></g>
+<rect x="230" y="30" width="170" height="56" rx="12" fill="none" stroke="#2a2a2a" stroke-width="0"/>
+<g fill="#262826" text-anchor="middle"><text x="105" y="63">1. Candidate opens portal</text><text x="315" y="63">2. Submits apply form</text><text x="525" y="63">3. Django validates</text><text x="735" y="63">4. Store in SQLite</text>
+<text x="805" y="180">5. Generate unique reference</text><text x="805" y="200" font-size="11" fill="#6b716b">HC-YYYY-NNNN</text>
+<text x="525" y="180">6. Acknowledgement draft</text><text x="525" y="200" font-size="11" fill="#6b716b">template (AI optional)</text>
+<text x="315" y="180">7. Send via email backend</text><text x="315" y="200" font-size="11" fill="#6b716b">console=draft, SMTP=sent/failed</text>
+<text x="115" y="323">8. HR notification created</text><text x="345" y="323">9. Appears in HR dashboard</text><text x="575" y="323">10. HR reviews application</text><text x="835" y="323">11. HR updates status (history kept)</text></g>
+<g stroke="#3e9d2c" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M190 58H228"/><path d="M400 58H438"/><path d="M610 58H648"/><path d="M735 86V148"/><path d="M650 185H612"/><path d="M440 185H402"/><path d="M230 185H105V288"/><path d="M210 318H248"/><path d="M440 318H478"/><path d="M670 318H708"/></g>
+<g fill="#6b716b" font-size="12"><text x="20" y="410" font-weight="600" fill="#262826">Failure handling</text>
+<text x="20" y="434">Steps 6-8 run independently after the application is committed. An email or notification failure is recorded</text>
+<text x="20" y="454">(acknowledgement_status = failed, error text stored) and never removes the application. HR can retry from the detail page.</text>
+<text x="20" y="484" font-weight="600" fill="#262826">Status lifecycle</text></g>
+<g font-size="12" text-anchor="middle" fill="#fff"><g fill="url(#g)"><rect x="20" y="494" width="100" height="22" rx="11"/><rect x="150" y="494" width="110" height="22" rx="11"/><rect x="290" y="494" width="100" height="22" rx="11"/><rect x="420" y="494" width="130" height="22" rx="11"/><rect x="580" y="494" width="100" height="22" rx="11"/></g>
+<text x="70" y="509">Received</text><text x="205" y="509">Under Review</text><text x="340" y="509">Shortlisted</text><text x="485" y="509">Interview Scheduled</text><text x="630" y="509">Hired</text>
+<rect x="710" y="494" width="100" height="22" rx="11" fill="#b3261e"/><text x="760" y="509">Rejected</text></g>
+</svg>

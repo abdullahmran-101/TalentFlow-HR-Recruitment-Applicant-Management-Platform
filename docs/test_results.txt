@@ -1,0 +1,36 @@
+Command: python manage.py test tests -v 2
+Result: 33 tests, OK
+
+  test_applications :: DuplicateApplication :: test_api_returns_409
+  test_applications :: DuplicateApplication :: test_same_email_and_position_is_blocked
+  test_applications :: DuplicateApplication :: test_same_email_may_apply_for_a_different_position
+  test_applications :: InvalidApplication :: test_api_validation_returns_400_with_field_errors
+  test_applications :: InvalidApplication :: test_bad_phone_position_consent_and_short_intro
+  test_applications :: InvalidApplication :: test_missing_name_and_bad_email_rejected
+  test_applications :: StatusUpdate :: test_invalid_transitions_rejected
+  test_applications :: StatusUpdate :: test_received_to_shortlisted_via_api
+  test_applications :: StatusUpdate :: test_rejected_candidate_can_reapply
+  test_applications :: StatusUpdate :: test_search_and_filters
+  test_applications :: StatusUpdate :: test_status_update_from_detail_page
+  test_applications :: SuccessfulApplication :: test_api_submission_returns_201_and_reference
+  test_applications :: SuccessfulApplication :: test_references_are_unique_and_sequential
+  test_applications :: SuccessfulApplication :: test_valid_application_end_to_end
+  test_notifications :: AIFallback :: test_ai_output_with_decisions_or_missing_reference_is_discarded
+  test_notifications :: AIFallback :: test_api_error_falls_back_to_template
+  test_notifications :: AIFallback :: test_no_key_uses_template
+  test_notifications :: AIFallback :: test_valid_ai_output_used_and_only_minimal_data_sent
+  test_notifications :: DeliveryHonesty :: test_console_style_backend_never_reports_sent
+  test_notifications :: DeliveryHonesty :: test_real_backend_marks_sent_only_after_accepted
+  test_notifications :: EmailFailure :: test_application_survives_email_failure
+  test_notifications :: EmailFailure :: test_unexpected_exception_in_ack_step_does_not_lose_application
+  test_notifications :: HRNotification :: test_dashboard_notification_without_hr_email
+  test_notifications :: HRNotification :: test_hr_email_contains_reference_and_review_link
+  test_permissions :: ApiAccess :: test_candidate_tracking_is_limited_and_hides_internal_data
+  test_permissions :: ApiAccess :: test_hr_can_generate_acknowledgement_via_api
+  test_permissions :: ApiAccess :: test_hr_detail_includes_notes_and_history
+  test_permissions :: ApiAccess :: test_hr_endpoints_reject_anonymous_and_non_staff
+  test_permissions :: ApiAccess :: test_resume_upload_validation
+  test_permissions :: DashboardAccess :: test_anonymous_redirected_to_login
+  test_permissions :: DashboardAccess :: test_non_staff_user_denied
+  test_permissions :: DashboardAccess :: test_staff_can_access_and_login_works
+  test_permissions :: DashboardAccess :: test_status_post_requires_login
