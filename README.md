@@ -2,7 +2,7 @@
 
 # TalentFlow HR-Recruitment-Applicant-Management-Platform
 
-<img width="1920" height="1475" alt="01-careers" src="https://github.com/user-attachments/assets/c33423db-5205-4555-b245-91e879a2392d" />
+
 
 
 
@@ -498,15 +498,40 @@ The automatic acknowledgement is stored on the application itself (`acknowledgem
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/preview/01-careers.png" alt="Careers page"/><br/><b>Careers landing page.</b> Hero, open positions with team, location and type tags, and an <i>Apply now</i> action per role.</td>
-    <td width="50%"><img src="docs/screenshots/preview/02-apply.png" alt="Application form"/><br/><b>Application form.</b> Role context in the header, contact and experience fields, introduction, CV upload and consent.</td>
+    <td width="50%">
+      <img src="docs/screenshots/01-careers.png" alt="Careers Landing Page"/>
+      <br/><b>01. Careers Landing Page</b>
+      <br/>Modern careers portal showcasing open positions, job descriptions, departments, employment types, and application entry points.
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/02-apply-form.png" alt="Application Form"/>
+      <br/><b>02. Application Form</b>
+      <br/>Structured candidate application form with personal information, contact details, experience, introduction, CV upload, and consent.
+    </td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/preview/03-errors.png" alt="Validation errors"/><br/><b>Inline validation.</b> Per-field messages for a missing name, invalid email and phone and a too-short introduction.</td>
-    <td><img src="docs/screenshots/preview/04-confirm.png" alt="Confirmation page"/><br/><b>Confirmation.</b> Reference number shown immediately with a short "what happens next" list.</td>
+    <td>
+      <img src="docs/screenshots/03-success.png" alt="Application Success"/>
+      <br/><b>03. Application Success</b>
+      <br/>Successful application submission with confirmation feedback and application reference details.
+    </td>
+    <td>
+      <img src="docs/screenshots/04-validation-errors.png" alt="Form Validation Errors"/>
+      <br/><b>04. Form Validation</b>
+      <br/>Real-time field validation with clear error messages for missing information, invalid inputs, and incomplete application details.
+    </td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/preview/10-track.png" alt="Track application"/><br/><b>Application tracking.</b> Enter a reference number to see the role, current status badge and a stage progress bar.</td>
+    <td>
+      <img src="docs/screenshots/05-track.png" alt="Application Tracking"/>
+      <br/><b>05. Application Tracking</b>
+      <br/>Candidate-facing application tracking interface to check submission status and recruitment progress using a reference number.
+    </td>
+    <td>
+      <img src="docs/screenshots/10-mobile-careers.png" alt="Mobile Careers Portal"/>
+      <br/><b>10. Responsive Mobile Careers</b>
+      <br/>Mobile-optimized careers experience with responsive layouts, accessible job listings, and streamlined navigation.
+    </td>
   </tr>
 </table>
 
@@ -514,15 +539,28 @@ The automatic acknowledgement is stored on the application itself (`acknowledgem
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/preview/05-login.png" alt="HR login"/><br/><b>HR sign in.</b> Staff-only entry to the HR area.</td>
-    <td width="50%"><img src="docs/screenshots/preview/06-dashboard.png" alt="HR dashboard"/><br/><b>Recruitment dashboard.</b> Status KPIs, search and filters, an applications table with status badges and a notifications panel.</td>
+    <td width="50%">
+      <img src="docs/screenshots/06-hr-dashboard.png" alt="HR Dashboard"/>
+      <br/><b>06. HR Recruitment Dashboard</b>
+      <br/>Centralized HR dashboard providing recruitment KPIs, application statistics, candidate overview, and recruitment management insights.
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/07-dashboard-filtered.png" alt="Filtered HR Dashboard"/>
+      <br/><b>07. Filtered Recruitment Dashboard</b>
+      <br/>Filtered application overview demonstrating candidate search, status-based filtering, and focused recruitment monitoring.
+    </td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/preview/07-detail.png" alt="Application detail"/><br/><b>Candidate detail.</b> Candidate details, CV download, status update, private notes and status history.</td>
-    <td><img src="docs/screenshots/preview/08-jobs.png" alt="Job management"/><br/><b>Job management.</b> Roles with department, open or closed state, applicant counts and actions.</td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/screenshots/preview/09-emails.png" alt="Email drafts"/><br/><b>Email drafts by stage.</b> Acknowledgement, shortlist, interview and outcome emails with draft, sent and failed states.</td>
+    <td>
+      <img src="docs/screenshots/08-application-detail.png" alt="Application Details"/>
+      <br/><b>08. Application Details</b>
+      <br/>Detailed candidate profile with submitted information, application data, CV access, and recruitment management controls.
+    </td>
+    <td>
+      <img src="docs/screenshots/09-status-updated.png" alt="Updated Application Status"/>
+      <br/><b>09. Application Status Update</b>
+      <br/>Updated recruitment status demonstrating the HR workflow for managing candidate progress through the hiring pipeline.
+    </td>
   </tr>
 </table>
 
