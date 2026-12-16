@@ -2,6 +2,9 @@
 
 # TalentFlow-HR-Recruitment-Applicant-Management-Platform
 
+<img width="1920" height="1475" alt="01-careers" src="https://github.com/user-attachments/assets/c33423db-5205-4555-b245-91e879a2392d" />
+
+
 
 **A Django-based recruitment and applicant-management platform: public careers portal, application tracking, transparent candidate scoring and an HR workspace.**
 
@@ -43,7 +46,7 @@
 
 ## 1. Overview
 
-HexaClicks Recruitment System is a full-stack web application that covers the complete lifecycle of a job application, from a candidate discovering an open role to HR recording a final hiring decision. It is a server-rendered Django project with a REST API alongside it, not just a dashboard.
+TalentFlow Recruitment System is a full-stack web application that covers the complete lifecycle of a job application, from a candidate discovering an open role to HR recording a final hiring decision. It is a server-rendered Django project with a REST API alongside it, not just a dashboard.
 
 **The problem.** In many small and mid-sized teams, hiring runs on email threads, shared inboxes and spreadsheets. Applications arrive in different shapes, CVs sit in attachments, nobody can say which stage a candidate is in, and candidates hear nothing for days. Comparing applicants for the same role means re-reading every CV.
 
@@ -523,21 +526,6 @@ The automatic acknowledgement is stored on the application itself (`acknowledgem
   </tr>
 </table>
 
-### How the preview differs from the v2 code
-
-| Preview screenshot shows | Implemented in v2 |
-|---|---|
-| Brand name *TalentFlow*, references `TF-2026-0012` | Brand *HexaClicks*, references `HC-YYYY-NNNN` |
-| Black and white theme, top navigation plus dark sidebar | Green brand theme, single light sidebar app shell |
-| CV limit "max 5 MB" | CV limit is **2 MB** (`RESUME_MAX_BYTES`) |
-| *Reports* page in the sidebar | **No reports page** exists |
-| Status label *Interviewed* | Status is **Interview Scheduled** |
-| Separate *Email drafts* page listing all drafts | Emails are drafted **per applicant** in the composer (`/hr/applications/<id>/email/`) and listed on that applicant's page |
-| Job table with an *Edit* button | Open or close from `/hr/jobs/`; full edit through `/django-admin/` |
-| No scoring | Match score ring, breakdown, top matches, score filters (new in v2) |
-| Role pages not shown | Public `/jobs/` list and `/jobs/<slug>/` description pages (new in v2) |
-
----
 
 ## 11. Project Structure
 
