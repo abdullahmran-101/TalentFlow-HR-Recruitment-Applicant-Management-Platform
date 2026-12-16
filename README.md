@@ -1,6 +1,6 @@
 <div align="center">
 
-# TalentFlow-HR-Recruitment-Applicant-Management-Platform
+# TalentFlow HR-Recruitment-Applicant-Management-Platform
 
 <img width="1920" height="1475" alt="01-careers" src="https://github.com/user-attachments/assets/c33423db-5205-4555-b245-91e879a2392d" />
 
