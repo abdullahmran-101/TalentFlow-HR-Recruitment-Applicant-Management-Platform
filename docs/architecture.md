@@ -12,7 +12,7 @@
 config/                 settings (env driven), root urls
 recruitment/            models, validators, forms, services (workflow), views (HTML), api_views + serializers (REST)
 notifications/          email/notification services, optional Groq helper, Notification model, email templates
-templates/ static/      HexaClicks-branded UI
+templates/ static/      TalentFlow-branded UI
 tests/                  33 automated tests
 ```
 

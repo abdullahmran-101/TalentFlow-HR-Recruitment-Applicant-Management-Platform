@@ -1,36 +1,155 @@
-Command: python manage.py test tests -v 2
-Result: 33 tests, OK
+Found 65 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, notifications, recruitment, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying recruitment.0001_initial... OK
+  Applying recruitment.0002_jobs_and_scoring... OK
+  Applying recruitment.0003_seed_jobs... OK
+  Applying notifications.0001_initial... OK
+  Applying notifications.0002_email_records... OK
+  Applying recruitment.0004_stage_labels... OK
+  Applying recruitment.0005_rebrand_job_text... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_api_returns_409 (tests.test_applications.DuplicateApplication.test_api_returns_409) ... ok
+test_same_email_and_position_is_blocked (tests.test_applications.DuplicateApplication.test_same_email_and_position_is_blocked) ... ok
+test_same_email_may_apply_for_a_different_position (tests.test_applications.DuplicateApplication.test_same_email_may_apply_for_a_different_position) ... ok
+test_api_validation_returns_400_with_field_errors (tests.test_applications.InvalidApplication.test_api_validation_returns_400_with_field_errors) ... ok
+test_bad_phone_position_consent_and_short_intro (tests.test_applications.InvalidApplication.test_bad_phone_position_consent_and_short_intro) ... ok
+test_missing_name_and_bad_email_rejected (tests.test_applications.InvalidApplication.test_missing_name_and_bad_email_rejected) ... ok
+test_invalid_transitions_rejected (tests.test_applications.StatusUpdate.test_invalid_transitions_rejected) ... ok
+test_received_to_shortlisted_via_api (tests.test_applications.StatusUpdate.test_received_to_shortlisted_via_api) ... ok
+test_rejected_candidate_can_reapply (tests.test_applications.StatusUpdate.test_rejected_candidate_can_reapply) ... ok
+test_search_and_filters (tests.test_applications.StatusUpdate.test_search_and_filters) ... ok
+test_status_update_from_detail_page (tests.test_applications.StatusUpdate.test_status_update_from_detail_page) ... ok
+test_api_submission_returns_201_and_reference (tests.test_applications.SuccessfulApplication.test_api_submission_returns_201_and_reference) ... ok
+test_references_are_unique_and_sequential (tests.test_applications.SuccessfulApplication.test_references_are_unique_and_sequential) ... ok
+test_valid_application_end_to_end (tests.test_applications.SuccessfulApplication.test_valid_application_end_to_end) ... ok
+test_composer_requires_hr (tests.test_jobs_scoring.HRViews.test_composer_requires_hr) ... ok
+test_composer_saves_and_sends_honestly (tests.test_jobs_scoring.HRViews.test_composer_saves_and_sends_honestly) ... ok
+test_dashboard_shows_score_and_filters_by_band (tests.test_jobs_scoring.HRViews.test_dashboard_shows_score_and_filters_by_band) ... ok
+test_detail_shows_breakdown_without_model_name (tests.test_jobs_scoring.HRViews.test_detail_shows_breakdown_without_model_name) ... ok
+test_closed_job_is_hidden_and_not_applyable (tests.test_jobs_scoring.JobsPages.test_closed_job_is_hidden_and_not_applyable) ... ok
+test_jobs_list_and_detail_show_descriptions (tests.test_jobs_scoring.JobsPages.test_jobs_list_and_detail_show_descriptions) ... ok
+test_application_is_scored_on_submit_with_breakdown (tests.test_jobs_scoring.Scoring.test_application_is_scored_on_submit_with_breakdown) ... ok
+test_general_application_has_no_score (tests.test_jobs_scoring.Scoring.test_general_application_has_no_score) ... ok
+test_weaker_candidate_scores_lower_and_lists_missing_skills (tests.test_jobs_scoring.Scoring.test_weaker_candidate_scores_lower_and_lists_missing_skills) ... ok
+test_ai_output_with_decisions_or_missing_reference_is_discarded (tests.test_notifications.AIFallback.test_ai_output_with_decisions_or_missing_reference_is_discarded) ... Groq output failed validation, using template
+Groq output failed validation, using template
+ok
+test_api_error_falls_back_to_template (tests.test_notifications.AIFallback.test_api_error_falls_back_to_template) ... Groq unavailable, using template: TimeoutError
+ok
+test_no_key_uses_template (tests.test_notifications.AIFallback.test_no_key_uses_template) ... ok
+test_valid_ai_output_used_and_only_minimal_data_sent (tests.test_notifications.AIFallback.test_valid_ai_output_used_and_only_minimal_data_sent) ... ok
+test_console_style_backend_never_reports_sent (tests.test_notifications.DeliveryHonesty.test_console_style_backend_never_reports_sent) ... ok
+test_real_backend_marks_sent_only_after_accepted (tests.test_notifications.DeliveryHonesty.test_real_backend_marks_sent_only_after_accepted) ... ok
+test_application_survives_email_failure (tests.test_notifications.EmailFailure.test_application_survives_email_failure) ... Acknowledgement email failed for TF-2026-0001
+Traceback (most recent call last):
+  File "/home/claude/proj/notifications/services.py", line 68, in send_acknowledgement
+    ).send(fail_silently=False)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/mail/message.py", line 420, in send
+    return connection.send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/tests/test_notifications.py", line 17, in send_messages
+    raise ConnectionRefusedError("SMTP server unavailable")
+ConnectionRefusedError: SMTP server unavailable
+HR notification email failed for TF-2026-0001
+Traceback (most recent call last):
+  File "/home/claude/proj/notifications/services.py", line 102, in notify_hr_new_application
+    ).send(fail_silently=False)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/mail/message.py", line 420, in send
+    return connection.send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/tests/test_notifications.py", line 17, in send_messages
+    raise ConnectionRefusedError("SMTP server unavailable")
+ConnectionRefusedError: SMTP server unavailable
+ok
+test_unexpected_exception_in_ack_step_does_not_lose_application (tests.test_notifications.EmailFailure.test_unexpected_exception_in_ack_step_does_not_lose_application) ... Acknowledgement step failed for TF-2026-0001
+Traceback (most recent call last):
+  File "/home/claude/proj/recruitment/services.py", line 72, in process_new_application
+    notify.prepare_acknowledgement(application)
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+HR notification email failed for TF-2026-0001
+Traceback (most recent call last):
+  File "/home/claude/proj/notifications/services.py", line 102, in notify_hr_new_application
+    ).send(fail_silently=False)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/mail/message.py", line 420, in send
+    return connection.send_messages([self])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/tests/test_notifications.py", line 17, in send_messages
+    raise ConnectionRefusedError("SMTP server unavailable")
+ConnectionRefusedError: SMTP server unavailable
+ok
+test_dashboard_notification_without_hr_email (tests.test_notifications.HRNotification.test_dashboard_notification_without_hr_email) ... ok
+test_hr_email_contains_reference_and_review_link (tests.test_notifications.HRNotification.test_hr_email_contains_reference_and_review_link) ... ok
+test_candidate_tracking_is_limited_and_hides_internal_data (tests.test_permissions.ApiAccess.test_candidate_tracking_is_limited_and_hides_internal_data) ... ok
+test_hr_can_generate_acknowledgement_via_api (tests.test_permissions.ApiAccess.test_hr_can_generate_acknowledgement_via_api) ... ok
+test_hr_detail_includes_notes_and_history (tests.test_permissions.ApiAccess.test_hr_detail_includes_notes_and_history) ... ok
+test_hr_endpoints_reject_anonymous_and_non_staff (tests.test_permissions.ApiAccess.test_hr_endpoints_reject_anonymous_and_non_staff) ... ok
+test_resume_upload_validation (tests.test_permissions.ApiAccess.test_resume_upload_validation) ... ok
+test_anonymous_redirected_to_login (tests.test_permissions.DashboardAccess.test_anonymous_redirected_to_login) ... ok
+test_non_staff_user_denied (tests.test_permissions.DashboardAccess.test_non_staff_user_denied) ... ok
+test_staff_can_access_and_login_works (tests.test_permissions.DashboardAccess.test_staff_can_access_and_login_works) ... ok
+test_status_post_requires_login (tests.test_permissions.DashboardAccess.test_status_post_requires_login) ... ok
+test_candidate_timeline_has_real_events (tests.test_talentflow.Analytics.test_candidate_timeline_has_real_events) ... ok
+test_kpis_and_funnel_are_computed_from_records (tests.test_talentflow.Analytics.test_kpis_and_funnel_are_computed_from_records) ... ok
+test_pages_render_with_empty_database (tests.test_talentflow.Analytics.test_pages_render_with_empty_database) ... ok
+test_trend_is_zero_filled (tests.test_talentflow.Analytics.test_trend_is_zero_filled) ... ok
+test_all_hr_pages_render (tests.test_talentflow.HRPages.test_all_hr_pages_render) ... ok
+test_anonymous_and_non_staff_blocked_everywhere (tests.test_talentflow.HRPages.test_anonymous_and_non_staff_blocked_everywhere) ... ok
+test_dashboard_filter_links_redirect_to_candidates (tests.test_talentflow.HRPages.test_dashboard_filter_links_redirect_to_candidates) ... ok
+test_global_search_finds_candidate_and_job (tests.test_talentflow.HRPages.test_global_search_finds_candidate_and_job) ... ok
+test_close_and_reopen (tests.test_talentflow.JobManagement.test_close_and_reopen) ... ok
+test_create_publishes_job_on_careers_site (tests.test_talentflow.JobManagement.test_create_publishes_job_on_careers_site) ... ok
+test_search_filter_sort_pagination (tests.test_talentflow.JobManagement.test_search_filter_sort_pagination) ... ok
+test_title_locked_once_candidates_applied (tests.test_talentflow.JobManagement.test_title_locked_once_candidates_applied) ... ok
+test_unchecked_publish_saves_closed_job (tests.test_talentflow.JobManagement.test_unchecked_publish_saves_closed_job) ... ok
+test_validation_errors (tests.test_talentflow.JobManagement.test_validation_errors) ... ok
+test_allowed_next_matches_rules (tests.test_talentflow.Pipeline.test_allowed_next_matches_rules) ... ok
+test_board_lists_all_six_stages (tests.test_talentflow.Pipeline.test_board_lists_all_six_stages) ... ok
+test_invalid_moves_rejected_with_message (tests.test_talentflow.Pipeline.test_invalid_moves_rejected_with_message) ... ok
+test_move_forward_records_history (tests.test_talentflow.Pipeline.test_move_forward_records_history) ... ok
+test_non_ajax_move_redirects_back (tests.test_talentflow.Pipeline.test_non_ajax_move_redirects_back) ... ok
+test_terminal_is_final_and_get_not_allowed (tests.test_talentflow.Pipeline.test_terminal_is_final_and_get_not_allowed) ... ok
+test_404_page_is_branded (tests.test_talentflow.PublicSite.test_404_page_is_branded) ... ok
+test_homepage_is_default_and_branded (tests.test_talentflow.PublicSite.test_homepage_is_default_and_branded) ... ok
+test_public_pages_render_without_old_brand (tests.test_talentflow.PublicSite.test_public_pages_render_without_old_brand) ... ok
 
-  test_applications :: DuplicateApplication :: test_api_returns_409
-  test_applications :: DuplicateApplication :: test_same_email_and_position_is_blocked
-  test_applications :: DuplicateApplication :: test_same_email_may_apply_for_a_different_position
-  test_applications :: InvalidApplication :: test_api_validation_returns_400_with_field_errors
-  test_applications :: InvalidApplication :: test_bad_phone_position_consent_and_short_intro
-  test_applications :: InvalidApplication :: test_missing_name_and_bad_email_rejected
-  test_applications :: StatusUpdate :: test_invalid_transitions_rejected
-  test_applications :: StatusUpdate :: test_received_to_shortlisted_via_api
-  test_applications :: StatusUpdate :: test_rejected_candidate_can_reapply
-  test_applications :: StatusUpdate :: test_search_and_filters
-  test_applications :: StatusUpdate :: test_status_update_from_detail_page
-  test_applications :: SuccessfulApplication :: test_api_submission_returns_201_and_reference
-  test_applications :: SuccessfulApplication :: test_references_are_unique_and_sequential
-  test_applications :: SuccessfulApplication :: test_valid_application_end_to_end
-  test_notifications :: AIFallback :: test_ai_output_with_decisions_or_missing_reference_is_discarded
-  test_notifications :: AIFallback :: test_api_error_falls_back_to_template
-  test_notifications :: AIFallback :: test_no_key_uses_template
-  test_notifications :: AIFallback :: test_valid_ai_output_used_and_only_minimal_data_sent
-  test_notifications :: DeliveryHonesty :: test_console_style_backend_never_reports_sent
-  test_notifications :: DeliveryHonesty :: test_real_backend_marks_sent_only_after_accepted
-  test_notifications :: EmailFailure :: test_application_survives_email_failure
-  test_notifications :: EmailFailure :: test_unexpected_exception_in_ack_step_does_not_lose_application
-  test_notifications :: HRNotification :: test_dashboard_notification_without_hr_email
-  test_notifications :: HRNotification :: test_hr_email_contains_reference_and_review_link
-  test_permissions :: ApiAccess :: test_candidate_tracking_is_limited_and_hides_internal_data
-  test_permissions :: ApiAccess :: test_hr_can_generate_acknowledgement_via_api
-  test_permissions :: ApiAccess :: test_hr_detail_includes_notes_and_history
-  test_permissions :: ApiAccess :: test_hr_endpoints_reject_anonymous_and_non_staff
-  test_permissions :: ApiAccess :: test_resume_upload_validation
-  test_permissions :: DashboardAccess :: test_anonymous_redirected_to_login
-  test_permissions :: DashboardAccess :: test_non_staff_user_denied
-  test_permissions :: DashboardAccess :: test_staff_can_access_and_login_works
-  test_permissions :: DashboardAccess :: test_status_post_requires_login
+----------------------------------------------------------------------
+Ran 65 tests in 13.182s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

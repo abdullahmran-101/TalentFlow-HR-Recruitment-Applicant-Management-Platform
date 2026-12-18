@@ -1,19 +1,23 @@
 <div align="center">
 
-# TalentFlow HR-Recruitment-Applicant-Management-Platform
+<img src="static/images/talentflow-mark.svg" width="84" alt="TalentFlow logo"/>
 
+# TalentFlow
 
+### HR Recruitment & Applicant Management Platform
 
+**Simplify Hiring. Discover Better Talent.**
 
-
-**A Django-based recruitment and applicant-management platform: public careers portal, application tracking, transparent candidate scoring and an HR workspace.**
+A Django platform with a public homepage and careers site for candidates, and a protected HR workspace with a drag-and-drop pipeline, explainable candidate scoring, job management, analytics and an email composer.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.x%20%7C%206.x-092E20?logo=django&logoColor=white)
 ![DRF](https://img.shields.io/badge/Django%20REST%20Framework-3.15%2B-A30000)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-42%20passing-3e9d2c)
+![Tests](https://img.shields.io/badge/tests-65%20passing-3e9d2c)
 ![Status](https://img.shields.io/badge/status-prototype-orange)
+
+<img src="docs/screenshots/01-homepage.png" alt="TalentFlow homepage" width="100%"/>
 
 </div>
 
@@ -22,61 +26,64 @@
 ## Table of Contents
 
 1. [Overview](#1-overview)
-2. [Project Objectives & Target Users](#2-project-objectives--target-users)
+2. [Objectives & Target Users](#2-objectives--target-users)
 3. [Technology Stack](#3-technology-stack)
 4. [Problems Addressed & Solutions](#4-problems-addressed--solutions)
-5. [Features & Functional Modules](#5-features--functional-modules)
+5. [Features & Modules](#5-features--modules)
 6. [System Architecture](#6-system-architecture)
 7. [Recruitment Workflow](#7-recruitment-workflow)
-8. [Detailed System Flowcharts](#8-detailed-system-flowcharts)
+8. [Detailed Flowcharts](#8-detailed-flowcharts)
 9. [Database Design](#9-database-design)
-10. [Application Screenshots & UI Showcase](#10-application-screenshots--ui-showcase)
-11. [Project Structure](#11-project-structure)
-12. [Installation & Setup](#12-installation--setup)
-13. [Configuration](#13-configuration)
-14. [API Reference](#14-api-reference)
-15. [Security & Engineering Practices](#15-security--engineering-practices)
-16. [Testing](#16-testing)
-17. [Future Roadmap](#17-future-roadmap)
-18. [Contributing](#18-contributing)
-19. [License](#19-license)
-20. [Author & Contact](#20-author--contact)
+10. [Screenshots & UI Showcase](#10-screenshots--ui-showcase)
+11. [Design System](#11-design-system)
+12. [Project Structure](#12-project-structure)
+13. [Installation & Setup](#13-installation--setup)
+14. [Configuration](#14-configuration)
+15. [Routes & API Reference](#15-routes--api-reference)
+16. [Security & Engineering Practices](#16-security--engineering-practices)
+17. [Testing & Verification](#17-testing--verification)
+18. [Known Limitations](#18-known-limitations)
+19. [Roadmap](#19-roadmap)
+20. [Contributing](#20-contributing)
+21. [License](#21-license)
+22. [Author & Contact](#22-author--contact)
 
 ---
 
 ## 1. Overview
 
-TalentFlow Recruitment System is a full-stack web application that covers the complete lifecycle of a job application, from a candidate discovering an open role to HR recording a final hiring decision. It is a server-rendered Django project with a REST API alongside it, not just a dashboard.
+TalentFlow covers the full life of a job application, from a candidate finding an open role to HR recording the final decision. It is a server-rendered Django project with a REST API beside it, so browser and API submissions follow the same business rules.
 
-**The problem.** In many small and mid-sized teams, hiring runs on email threads, shared inboxes and spreadsheets. Applications arrive in different shapes, CVs sit in attachments, nobody can say which stage a candidate is in, and candidates hear nothing for days. Comparing applicants for the same role means re-reading every CV.
+**The problem.** In many small and mid-sized teams, hiring runs on email threads, shared inboxes and spreadsheets. CVs sit in attachments, nobody can say which stage a candidate is in, candidates hear nothing for days, and comparing applicants for one role means re-reading every CV.
 
-**What this project does about it.**
+**What TalentFlow does about it**
 
-- Candidates browse open roles with full job descriptions, apply through a validated form, receive a reference number instantly and can track progress without an account.
-- Every application is stored in one place with its CV, status history and internal HR notes.
-- Each applicant gets a **0-100 match score against the job they applied for**, with a visible breakdown, so HR can prioritise a long list. The score is rule-based and advisory; it never changes a status.
-- HR works in a dashboard with search, filters, sorting, KPIs and notifications, updates statuses under enforced workflow rules and drafts emails to applicants from an in-app composer.
-- Delivery is reported honestly: an email is only marked **sent** when a real SMTP backend accepted it.
+- **Candidates** browse open roles, apply through a validated form, get a reference number instantly (`TF-YYYY-NNNN`) and track progress without an account.
+- **HR** works in one workspace: dashboard, candidate list, six-stage pipeline board, jobs, analytics and global search.
+- Every application has a **0-100 match score** against the job applied for, with a visible breakdown. The score is rule-based and advisory; it never changes a status.
+- Every stage change is recorded with who and when, and feeds a per-candidate **activity timeline**.
+- Delivery is reported honestly: an email is marked **Sent** only when a real SMTP backend accepted it.
 
-> **Status:** prototype built for demonstration. All seeded candidate data is fictional. See [Security](#15-security--engineering-practices) for what is and is not production-hardened.
+> **Status:** prototype built for demonstration. All seeded and screenshot data is fictional. See [Known Limitations](#18-known-limitations) and [Security](#16-security--engineering-practices) for what is and is not production-hardened.
 
 ---
 
-## 2. Project Objectives & Target Users
+## 2. Objectives & Target Users
 
 **Objectives**
 
 - Give candidates one clear path: discover, apply, get a reference, track.
 - Give HR one workspace to review, score, move and communicate with applicants.
 - Keep decisions with people: automation prepares and ranks, humans decide.
-- Make every outcome auditable through a status history with who and when.
+- Make every outcome auditable through a status history.
 - Fail safely: an email or notification failure never loses an application.
+- Never present invented numbers: every analytics figure is computed from stored records.
 
-| User | What they do in the system |
+| User | What they do |
 |---|---|
-| **Candidates** (no account) | Browse jobs, read descriptions, apply with a CV, track status by reference number |
-| **HR staff / recruiters** (`is_staff` users) | Review applicants, read score breakdowns, update statuses, write internal notes, draft and send emails, open and close jobs |
-| **Administrators** | Everything above plus Django admin (`/django-admin/`) for jobs, applications, notifications and users |
+| **Candidates** (no account) | Browse jobs, apply with a CV, track status by reference number |
+| **HR staff** (`is_staff` users) | Create and close jobs, review applicants, move them through the pipeline, write notes, email applicants, read analytics |
+| **Administrators** | Everything above, plus Django admin (`/django-admin/`) for users and raw data |
 | **Integrators** | Use the REST API for submission, listing, status changes and tracking |
 
 ---
@@ -89,112 +96,93 @@ TalentFlow Recruitment System is a full-stack web application that covers the co
 
 | Category | Technology | Used for |
 |---|---|---|
-| **Frontend** | Django templates, HTML5, CSS3 (custom design system), vanilla JavaScript | Server-rendered pages; `application.js` (form UX), `dashboard.js` (HR page behaviour), `compose.js` (live email preview) |
-| **Backend** | Python, Django `>=5.0,<7.0` | Views, forms, ORM, admin, services layer |
+| **Frontend** | Django templates, HTML5, CSS3 (custom design system), vanilla JavaScript | Server-rendered pages. `app.js` (toasts, confirm dialogs, sidebar, kanban drag and drop), `application.js` (form hints), `compose.js` (email preview) |
+| **Backend** | Python, Django `>=5.0,<7.0` | Views, forms, ORM, admin, service layer |
 | **Database** | SQLite (`db.sqlite3`) | Applications, jobs, status history, notifications, email records |
-| **Authentication & Authorization** | Django sessions, `is_staff` flag, custom `hr_required` decorator, DRF `IsHRUser` | HR area and HR API endpoints |
-| **API** | Django REST Framework `>=3.15` | JSON API, scoped throttling, Session and Basic authentication |
-| **State management** | Server-side only (database + Django sessions) | No client-side state framework is used |
-| **UI & styling** | Hand-written CSS, Poppins (Google Fonts), inline SVG icons, CSS conic-gradient score rings | Public site and HR app shell |
-| **File handling** | Pillow `>=10.0`, Django `FileField` | CV uploads stored under `media/` |
-| **External integration (optional)** | `requests` `>=2.31` | Optional AI wording help for emails, disabled unless an API key is set |
+| **Auth** | Django sessions, `is_staff`, `hr_required` decorator, DRF `IsHRUser` | HR area and HR API endpoints |
+| **API** | Django REST Framework `>=3.15` | JSON API, scoped throttling, Session and Basic auth |
+| **Charts** | Pure CSS and inline SVG, rendered server-side | Trend bars, stage donut, funnel. No chart library, no client-side data fetching |
+| **UI & styling** | Hand-written CSS, self-hosted Manrope, Silkscreen and Space Mono (SIL OFL) | Public site and HR app shell |
+| **Files** | Pillow `>=10.0`, Django `FileField` | CV uploads stored under `media/` |
+| **Optional integration** | `requests` `>=2.31` | AI wording help for emails, disabled unless a key is set |
 | **Configuration** | `python-dotenv` `>=1.0` | `.env` based settings |
-| **Development tools** | Django test runner, `manage.py seed_demo`, Playwright script in `docs/capture_screenshots.py` | Testing, demo data, screenshots |
-| **Deployment & infrastructure** | `config/wsgi.py`, secure-cookie settings when `DEBUG=False` | A WSGI entry point exists. No Dockerfile, CI pipeline or production server configuration is included |
+| **Dev tools** | Django test runner, `manage.py seed_demo`, Playwright script `docs/capture_screenshots.py` | Testing, demo data, screenshots |
+| **Deployment** | `config/wsgi.py`, secure-cookie settings when `DEBUG=False` | A WSGI entry point exists. No Dockerfile, CI pipeline or production server config is included |
+
+There is no Node build step. One Django process serves pages, static files (in development) and the API.
 
 ---
 
 ## 4. Problems Addressed & Solutions
 
-| Recruitment problem | How the system addresses it | Where |
+| Recruitment problem | How TalentFlow addresses it | Where |
 |---|---|---|
-| Fragmented applicant information across email and spreadsheets | One `CandidateApplication` record holds contact details, skills, introduction, CV, notes, score and history | Dashboard, detail page |
-| Manual candidate tracking | Searchable, filterable, sortable application list with status KPIs | `/hr/` |
-| Inefficient job posting management | Job model with description, responsibilities, requirements, skills; open or close with one click; full edit in Django admin | `/hr/jobs/`, `/django-admin/` |
-| Disorganised pipeline | Six defined statuses with enforced transition rules and terminal states | `services.change_status` |
-| No status visibility for candidates | Reference number (`HC-YYYY-NNNN`) and a public tracking page with a progress indicator | `/track/` |
-| Time-consuming candidate evaluation | Transparent match score (skills 60 / experience 25 / qualification 15), matched and missing skills, sort and filter by score band | `recruitment/scoring.py` |
-| Poor candidate communication | Email composer with templates, live preview, saved drafts and honest delivery status | `/hr/applications/<id>/email/` |
-| Duplicate and junk submissions | One active application per email and position (database constraint), input validators, throttled API | `models.py`, `validators.py` |
-| Missed new applications | Dashboard notifications for every new application, optional email to an HR address | `notifications/services.py` |
-| Hard to see hiring load per role | Applications-by-role bars with average score, per-job applicant counts | Dashboard, `/hr/jobs/` |
+| Fragmented applicant information | One `CandidateApplication` record holds contact data, skills, CV, notes, score and history | Candidates, detail page |
+| Manual candidate tracking | Searchable, filterable, sortable candidate list with stage badges | `/hr/candidates/` |
+| Unclear pipeline | Six stages, forward-only rules, terminal states, drag-and-drop board | `/hr/pipeline/` |
+| Slow job posting | Create, edit, publish and close jobs inside the app | `/hr/jobs/` |
+| No status visibility for candidates | Reference number and a public tracking page with progress indicator | `/track/` |
+| Time-consuming evaluation | Transparent match score (skills 60 / experience 25 / qualification 15) with matched and missing skills | `recruitment/scoring.py` |
+| Poor candidate communication | Email composer with templates, live preview, drafts and honest delivery status | `/hr/applications/<id>/email/` |
+| Duplicate and junk submissions | One active application per email and position (database constraint), validators, throttled API | `models.py`, `validators.py` |
+| Missed new applications | Dashboard notifications, optional HR notification email | `notifications/services.py` |
+| No hiring insight | Trend, stage distribution, funnel conversion, job performance, days to selection | `/hr/analytics/` |
+| Hard to find anything | Global search over candidates and jobs | `/hr/search/` |
 
 ---
 
-## 5. Features & Functional Modules
+## 5. Features & Modules
 
-### 5.1 Careers Portal & Jobs
+### 5.1 Public homepage & careers site
+- **Homepage** (`/`): hero, platform overview, features, how it works, product tour with real screenshots, why TalentFlow, final call to action, contact and footer.
+- **Get started** (`/get-started/`): sends hiring teams to sign-in and candidates to the jobs list.
+- **Careers** (`/careers/`) and **Jobs** (`/jobs/`): open roles, search, team filter, full job pages with responsibilities, requirements and skills. Only open jobs are shown and accepted.
 
-- **Purpose:** public entry point for candidates.
-- **Functionality:** landing page with open roles, searchable jobs list with team filter, job detail page (summary, description, responsibilities, requirements, key skills, quick facts).
-- **Interaction:** candidates open a role and press *Apply*, which pre-selects the position in the form.
-- **Role in the workflow:** feeds structured, role-specific applications into the pipeline. Only open jobs are shown and accepted.
+### 5.2 Application form & submission
+Personal details, position, experience, qualification, skills, introduction, optional cover letter and LinkedIn URL, CV upload (PDF, DOC, DOCX, max 2 MB, content-checked) and explicit consent. Client hints in `application.js`; the server re-validates everything. On success the system stores the record, assigns a reference, computes the score, prepares the acknowledgement and notifies HR.
 
-### 5.2 Application Form & Submission
+### 5.3 Application tracking (candidate side)
+Enter a reference to see position, current status and a progress indicator. HR notes and scores are never exposed. Old `HC-` references from earlier versions still resolve.
 
-- **Purpose:** collect complete, valid applications.
-- **Functionality:** personal details, position, experience, qualification, skills, introduction, optional cover letter and LinkedIn URL, CV upload (PDF, DOC, DOCX, max 2 MB, content-checked), explicit consent.
-- **Interaction:** client-side hints in `application.js`; the server is the source of truth and re-validates everything.
-- **Role in the workflow:** on success the system stores the record, assigns a reference, computes the match score, prepares the acknowledgement and notifies HR.
+### 5.4 HR dashboard
+Welcome line, six KPI tiles (total jobs, active vacancies, applicants, shortlisted, interviews, selected), 30-day application trend, stage donut, top matches, recent activity, hiring insights, latest applicants, applications by role and notifications.
 
-### 5.3 Application Tracking (candidate side)
+### 5.5 Candidates
+Search by name, email or reference; filter by role, stage and score band; sort by newest, oldest, score or name; paginated. Old dashboard filter links redirect here.
 
-- **Purpose:** transparency without accounts.
-- **Functionality:** enter a reference to see position, current status and a five-stage progress indicator. HR notes and scores are never exposed.
-- **Role in the workflow:** reduces "any update?" emails.
+### 5.6 Pipeline board
+Six columns: **Applied, Under Review, Shortlisted, Interview, Selected, Rejected**. Drag a card to another column or use the keyboard-accessible **Move to** menu. The server enforces the rules; an illegal move is refused and the card snaps back with an error toast. Rejecting asks for confirmation because it is final.
 
-### 5.4 HR Dashboard & Analytics
+### 5.7 Candidate profile
+Score ring with a skills, experience and qualification breakdown, matched and missing skills, contact data, secure CV download, stage buttons with an optional note, recruiter notes, email history and an **activity timeline** (submission, consent, acknowledgement, every move, every email).
 
-- **Purpose:** daily working view for recruiters.
-- **Functionality:** KPI cards per status, average match score, **Top matches** list, **applications by role** with average score, notifications panel, and an applications table with search, role, status, score-band and sort controls plus pagination.
-- **Role in the workflow:** triage. HR sorts by score, opens the strongest candidates first, and monitors load per role.
+### 5.8 Job management
+Cards with applicant count and average match, search, status and team filters, sorting and pagination. Create and edit jobs in the app (validated: unique title, at least one skill). Publish or close with confirmation. A job detail page shows the pipeline for that role and its top candidates. The title is locked once candidates have applied, because applications reference a job by title.
 
-### 5.5 Candidate Profile & Match Score
+### 5.9 Analytics
+Range selector (7, 30, 90 days), KPIs, application trend, stage distribution, candidate conversion funnel (furthest stage ever reached, so skipped stages still count), match score quality, insights written from the numbers, and a job performance table.
 
-- **Purpose:** evaluate one applicant in one screen.
-- **Functionality:** contact data, skills, introduction and cover letter, secure CV download, a **score card** with three criteria (skills, experience, qualification), matched and missing skills, and a *Recalculate* action after a job is edited.
-- **How scoring works:** skills points = share of the job's required skills found in the candidate's skills or introduction; experience points scale with years against the job minimum; qualification points depend on level versus the job minimum. Total is 0-100. No personal attributes (name, gender, age, location) are used. The score is **advisory**.
+### 5.10 Email composer & acknowledgements
+Automatic acknowledgement on submission. Per-applicant composer with templates (acknowledgement, shortlisted, interview invitation, outcome, custom), editable subject and body, live preview, saved drafts, history, a placeholder warning before sending and optional AI wording help. With the default console backend emails are stored as **Draft (not delivered)**; only an SMTP backend can produce **Sent**. AI output is validated and falls back to the original text on any problem.
 
-### 5.6 Status Management & Pipeline
+### 5.11 Notifications, search & UX
+Dashboard notifications for every new application (plus an optional email). Global search (press `/`). Toast messages, confirmation dialogs, empty and error states, collapsible sidebar, mobile drawer, branded 403/404/500 pages and reduced-motion support.
 
-- **Purpose:** controlled progression.
-- **Functionality:** `Received → Under Review → Shortlisted → Interview Scheduled → Hired`, with `Rejected` reachable from any non-final state. Moving backwards is blocked, *Hired* requires *Interview Scheduled*, and *Rejected*/*Hired* are final. Each change is recorded with timestamp, user and optional note.
-- **Role in the workflow:** produces the audit trail and the candidate-visible status.
-
-### 5.7 Email Composer & Acknowledgements
-
-- **Purpose:** consistent, reviewable communication.
-- **Functionality:** automatic acknowledgement on submission; per-applicant composer with templates (acknowledgement, shortlisted, interview invitation, application outcome, custom), editable subject and body, live preview, saved drafts, history, placeholder warning before sending, and optional AI wording help.
-- **Delivery honesty:** with the default console backend, emails are printed and stored as **Draft (not delivered)**. Only an SMTP backend can produce **Sent**.
-- **Safeguards:** AI output is validated (must keep the reference and name, must not introduce decision words HR did not write) and falls back to the original text on any problem.
-
-### 5.8 Job Management
-
-- **Purpose:** keep the careers site current.
-- **Functionality:** list of roles with applicant counts and average match score, open or close toggle, link to filtered candidates, and edit or create via Django admin (descriptions and required skills drive both the public page and scoring).
-
-### 5.9 Notifications
-
-- **Purpose:** make sure HR sees new applications.
-- **Functionality:** a dashboard notification is always created; an email to `HR_NOTIFICATION_EMAIL` is sent only if configured. Notification failures are recorded and never block the candidate.
-
-### 5.10 Access Control & Administration
-
-- **Purpose:** protect candidate data.
-- **Functionality:** HR pages require an active `is_staff` user, anonymous users are redirected to login, non-staff users receive a 403 page, CVs are only served through a permission-checked view, and Django admin is available at `/django-admin/`.
+### 5.12 Access control
+HR pages require an active `is_staff` user. Anonymous users are redirected to login, non-staff receive a 403 page, CVs are served only through a permission-checked view. **There is deliberately no public HR sign-up**, because staff accounts can see every candidate. Administrators create accounts with `createsuperuser` or `/django-admin/`.
 
 ---
 
 ## 6. System Architecture
 
-The project is a **layered, server-rendered Django application** with a REST API that reuses the same service layer, so browser and API submissions follow identical business rules.
+A **layered, server-rendered Django application** with a REST API that reuses the same service layer.
 
 ```mermaid
 flowchart TB
     subgraph Clients
         C["Candidate browser"]
         H["HR browser"]
-        X["API client (curl, scripts)"]
+        X["API client"]
     end
 
     subgraph Presentation["Presentation layer"]
@@ -210,8 +198,9 @@ flowchart TB
     end
 
     subgraph Logic["Business logic"]
-        SV["services.py: submit, duplicate check, reference, status rules"]
+        SV["services.py: submit, duplicates, reference, stage rules"]
         SC["scoring.py: match score"]
+        AN["analytics.py: read-only metrics"]
         FV["forms.py / serializers.py / validators.py"]
         NS["notifications: services, composer, ai"]
     end
@@ -233,6 +222,7 @@ flowchart TB
     A --> P
     V --> FV --> SV
     A --> FV
+    V --> AN --> DB
     SV --> SC
     SV --> NS
     SV --> DB
@@ -243,62 +233,68 @@ flowchart TB
     NS -.-> AI
 ```
 
-**Data flow in one sentence:** the request is validated by shared validators, `services.submit_application` stores the record and status history in one transaction, then scoring, acknowledgement and HR notification run as independent steps whose failures are logged and recorded without undoing the stored application.
+**Data flow in one sentence:** the request is validated by shared validators, `services.submit_application` stores the record and its first status entry in one transaction, then scoring, acknowledgement and HR notification run as independent steps whose failures are logged and recorded without undoing the stored application.
 
 ---
 
 ## 7. Recruitment Workflow
 
+<div align="center">
+<img src="docs/screenshots/workflow-diagram.png" alt="TalentFlow workflow diagram" width="90%"/>
+</div>
+
 ```mermaid
 flowchart TD
-    A["HR creates or opens a job (admin / Jobs page)"] --> B["Job appears on careers site"]
+    A["HR creates a job in /hr/jobs/new/"] --> B["Job appears on careers site"]
     B --> C["Candidate reads job and applies"]
     C --> D{"Form valid?"}
     D -- No --> C
     D -- Yes --> E{"Active application for same email + position?"}
-    E -- Yes --> F["Rejected as duplicate, candidate told to track existing reference"]
-    E -- No --> G["Store application, assign reference, log status Received"]
+    E -- Yes --> F["Blocked as duplicate, candidate told to track existing reference"]
+    E -- No --> G["Store application, assign TF- reference, log stage Applied"]
     G --> H["Compute match score vs job"]
     H --> I["Prepare acknowledgement email"]
     I --> J["Create HR notification"]
-    J --> K["HR reviews dashboard, sorts by score"]
-    K --> L["HR opens candidate profile"]
+    J --> K["HR reviews candidates, sorts by score"]
+    K --> L["HR opens candidate profile or pipeline board"]
     L --> M{"HR decision"}
     M -- Needs review --> N["Under Review"]
     M -- Good fit --> O["Shortlisted"]
     M -- Not a fit --> R["Rejected (final)"]
     N --> O
     N --> R
-    O --> P["Interview Scheduled"]
+    O --> P["Interview"]
     O --> R
     P --> Q{"Interview outcome"}
-    Q -- Selected --> S["Hired (final)"]
+    Q -- Selected --> S["Selected (final)"]
     Q -- Not selected --> R
     N -.-> W["HR may email applicant at any stage"]
     O -.-> W
     P -.-> W
 ```
 
-> Interview *scheduling* itself (calendar, slots) is not implemented. The system records the status **Interview Scheduled** and HR can send an invitation email from the composer.
+> Interview *scheduling* (calendar, slots) is not implemented. The system records the **Interview** stage and HR can send an invitation from the composer.
 
 ---
 
-## 8. Detailed System Flowcharts
+## 8. Detailed Flowcharts
 
-### 8.1 Job Creation & Publication
+### 8.1 Job creation & publication
 
 ```mermaid
 flowchart LR
-    A["HR opens /django-admin/ Job or /hr/jobs/"] --> B["Create job: title, slug, team, location, type, description, responsibilities, requirements, required skills, min experience, min qualification"]
-    B --> C{"is_active?"}
-    C -- Yes --> D["Listed on / and /jobs/, selectable in application form"]
-    C -- No --> E["Hidden, detail page returns 404, form rejects the position"]
+    A["HR opens /hr/jobs/new/"] --> B["Fill title, team, location, type, description, responsibilities, requirements, skills, minimums"]
+    B --> V{"Valid? unique title, at least one skill"}
+    V -- No --> B
+    V -- Yes --> C{"Publish on careers site?"}
+    C -- Yes --> D["Listed on /careers/ and /jobs/, selectable in application form"]
+    C -- No --> E["Saved as closed: hidden, public page returns 404"]
     D --> F["Required skills and minimums drive match scoring"]
-    D --> G["HR can Close or Reopen from /hr/jobs/"]
+    D --> G["HR can Close or Publish later, with confirmation"]
     G --> C
 ```
 
-### 8.2 Candidate Application
+### 8.2 Candidate application
 
 ```mermaid
 sequenceDiagram
@@ -320,50 +316,50 @@ sequenceDiagram
     Svc->>Not: prepare + send acknowledgement
     Svc->>Not: create HR notification (+ optional email)
     Svc-->>Web: application
-    Web-->>Cand: redirect to success page with reference
+    Web-->>Cand: redirect to success page with TF- reference
 ```
 
-### 8.3 Applicant Review & Evaluation
+### 8.3 Applicant review & evaluation
 
 ```mermaid
 flowchart TD
-    A["HR opens dashboard"] --> B["Filter by role, status, score band; sort by score"]
+    A["HR opens dashboard or Candidates"] --> B["Filter by role, stage, score band; sort by score"]
     B --> C["Open candidate"]
     C --> D["Read score card: skills / experience / qualification"]
     D --> E["Check matched and missing skills"]
     E --> F["Read introduction, cover letter, download CV"]
-    F --> G["Add internal notes"]
+    F --> G["Write recruiter notes"]
     G --> H{"Job requirements changed?"}
     H -- Yes --> I["Recalculate score"]
-    H -- No --> J["Decide next status"]
+    H -- No --> J["Move to next stage"]
     I --> J
 ```
 
-### 8.4 Application Status Management
+### 8.4 Stage management
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Received
-    Received --> UnderReview
-    Received --> Shortlisted
+    [*] --> Applied
+    Applied --> UnderReview
+    Applied --> Shortlisted
     UnderReview --> Shortlisted
-    Shortlisted --> InterviewScheduled
-    InterviewScheduled --> Hired
-    Received --> Rejected
+    Shortlisted --> Interview
+    Interview --> Selected
+    Applied --> Rejected
     UnderReview --> Rejected
     Shortlisted --> Rejected
-    InterviewScheduled --> Rejected
-    Hired --> [*]
+    Interview --> Rejected
+    Selected --> [*]
     Rejected --> [*]
 ```
 
-Rules enforced in `services.change_status`: forward moves only (stages may be skipped), *Rejected* from any non-final state, *Hired* only from *Interview Scheduled*, *Rejected* and *Hired* are final, and every change writes a `StatusChange` row.
+Rules enforced in `services.change_status` and mirrored by `services.allowed_next` (which feeds the pipeline menus): forward moves only (stages may be skipped), *Rejected* from any non-final stage, *Selected* only from *Interview*, *Rejected* and *Selected* are final, and every change writes a `StatusChange` row. The database values are unchanged (`received`, `under_review`, `shortlisted`, `interview_scheduled`, `hired`, `rejected`); only the labels were renamed.
 
-### 8.5 Authentication & Authorization
+### 8.5 Authentication & authorization
 
 ```mermaid
 flowchart TD
-    A["Request to /hr/... "] --> B{"Authenticated?"}
+    A["Request to /hr/..."] --> B{"Authenticated?"}
     B -- No --> C["Redirect to /hr/login/"]
     C --> D["Submit credentials"]
     D --> E{"Valid?"}
@@ -395,6 +391,7 @@ erDiagram
         string location
         string work_mode
         string job_type
+        string summary
         text description
         text responsibilities
         text requirements
@@ -478,150 +475,198 @@ erDiagram
 | Entity | Responsibility | Notes |
 |---|---|---|
 | `Job` | Open position with description and scoring inputs | Linked to applications by **title match**, not a foreign key. Six jobs are seeded by migration `0003_seed_jobs` |
-| `CandidateApplication` | The applicant record and current state | Unique `application_reference`; partial unique constraint on `(email, position)` for non-final statuses; indexes on status, position and score |
-| `StatusChange` | Audit trail of status moves | `changed_by` is nullable (system entries) |
+| `CandidateApplication` | The applicant record and current stage | Unique `application_reference`; partial unique constraint on `(email, position)` for non-final stages; indexes on status, position and score |
+| `StatusChange` | Audit trail | `changed_by` is nullable (system entries). Also powers the timeline, the funnel and days-to-selection |
 | `Notification` | Dashboard notifications for HR | `delivery_status`: generated, sent, failed |
-| `EmailRecord` | Emails HR drafted or sent from the composer | `sent` only when SMTP accepted the message |
+| `EmailRecord` | Emails HR drafted or sent | `sent` only when SMTP accepted the message |
 | `User` | Django auth user | HR access is the `is_staff` flag |
 
-The automatic acknowledgement is stored on the application itself (`acknowledgement_*` fields). Composer emails are stored as `EmailRecord` rows.
+**Migrations:** `0001` initial, `0002` jobs and scoring, `0003` seed jobs, `0004` stage labels, `0005` rebrand of stored job text. Run `python manage.py migrate` after updating.
 
 ---
 
-## 10. Application Screenshots & UI Showcase
+## 10. Screenshots & UI Showcase
 
-> **Note on these screenshots.** The images below are the UI preview set supplied for this project. They show a monochrome design branded *TalentFlow* with `TF-` references and a slightly different feature layout than the current code (see the table at the end of this section). Everything in the text of this README describes the implemented v2 code. Replace the images with fresh captures of your running instance when convenient (`docs/capture_screenshots.py` is included for that).
->
-> **Where to put the files:** save them in `docs/screenshots/preview/` using the file names below. This avoids overwriting the earlier captures already in `docs/screenshots/`.
+> All screenshots use **fictional demo data**. Regenerate them from a seeded local instance with `docs/capture_screenshots.py`.
 
-### Candidate Portal
+### Candidate portal
 
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/01-careers.png" alt="Careers Landing Page"/>
-      <br/><b>01. Careers Landing Page</b>
-      <br/>Modern careers portal showcasing open positions, job descriptions, departments, employment types, and application entry points.
+      <img src="docs/screenshots/01-homepage.png" alt="Homepage"/>
+      <br/><b>01. Homepage</b>
+      <br/>Pixel-type hero, platform overview, features, how it works, product tour and call to action.
     </td>
     <td width="50%">
-      <img src="docs/screenshots/02-apply-form.png" alt="Application Form"/>
-      <br/><b>02. Application Form</b>
-      <br/>Structured candidate application form with personal information, contact details, experience, introduction, CV upload, and consent.
+      <img src="docs/screenshots/02-careers.png" alt="Careers"/>
+      <br/><b>02. Careers</b>
+      <br/>Open positions with team, location, type and experience at a glance.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/03-success.png" alt="Application Success"/>
-      <br/><b>03. Application Success</b>
-      <br/>Successful application submission with confirmation feedback and application reference details.
+      <img src="docs/screenshots/03-jobs.png" alt="Open jobs"/>
+      <br/><b>03. Open jobs</b>
+      <br/>Searchable job list with team filter and direct Apply buttons.
     </td>
     <td>
-      <img src="docs/screenshots/04-validation-errors.png" alt="Form Validation Errors"/>
-      <br/><b>04. Form Validation</b>
-      <br/>Real-time field validation with clear error messages for missing information, invalid inputs, and incomplete application details.
+      <img src="docs/screenshots/04-apply.png" alt="Application form"/>
+      <br/><b>04. Application form</b>
+      <br/>Structured form with validation, CV upload and explicit consent.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/05-track.png" alt="Application Tracking"/>
-      <br/><b>05. Application Tracking</b>
-      <br/>Candidate-facing application tracking interface to check submission status and recruitment progress using a reference number.
+      <img src="docs/screenshots/05-track-application.png" alt="Track application"/>
+      <br/><b>05. Track application</b>
+      <br/>Candidates check their stage with a reference number. No account needed.
     </td>
     <td>
-      <img src="docs/screenshots/10-mobile-careers.png" alt="Mobile Careers Portal"/>
-      <br/><b>10. Responsive Mobile Careers</b>
-      <br/>Mobile-optimized careers experience with responsive layouts, accessible job listings, and streamlined navigation.
+      <img src="docs/screenshots/06-mobile-home.png" alt="Mobile homepage" width="260"/>
+      <br/><b>06. Mobile homepage</b>
+      <br/>Responsive layout with a mobile menu.
     </td>
   </tr>
 </table>
 
-### HR Workspace
+### HR workspace
 
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/06-hr-dashboard.png" alt="HR Dashboard"/>
-      <br/><b>06. HR Recruitment Dashboard</b>
-      <br/>Centralized HR dashboard providing recruitment KPIs, application statistics, candidate overview, and recruitment management insights.
+      <img src="docs/screenshots/07-hr-dashboard.png" alt="HR dashboard"/>
+      <br/><b>07. HR dashboard</b>
+      <br/>KPIs, 30-day trend, stage donut, top matches, activity and insights.
     </td>
     <td width="50%">
-      <img src="docs/screenshots/07-dashboard-filtered.png" alt="Filtered HR Dashboard"/>
-      <br/><b>07. Filtered Recruitment Dashboard</b>
-      <br/>Filtered application overview demonstrating candidate search, status-based filtering, and focused recruitment monitoring.
+      <img src="docs/screenshots/08-candidates.png" alt="Candidates"/>
+      <br/><b>08. Candidates</b>
+      <br/>Search, stage, role and score filters, sorting, pagination and score rings.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/08-application-detail.png" alt="Application Details"/>
-      <br/><b>08. Application Details</b>
-      <br/>Detailed candidate profile with submitted information, application data, CV access, and recruitment management controls.
+      <img src="docs/screenshots/09-pipeline-board.png" alt="Pipeline board"/>
+      <br/><b>09. Pipeline board</b>
+      <br/>Drag-and-drop stages from Applied to Selected, with enforced rules.
     </td>
     <td>
-      <img src="docs/screenshots/09-status-updated.png" alt="Updated Application Status"/>
-      <br/><b>09. Application Status Update</b>
-      <br/>Updated recruitment status demonstrating the HR workflow for managing candidate progress through the hiring pipeline.
+      <img src="docs/screenshots/10-jobs-management.png" alt="Jobs management"/>
+      <br/><b>10. Jobs management</b>
+      <br/>Job cards with applicant counts, average match, filters and publish or close.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="docs/screenshots/11-job-performance.png" alt="Job performance"/>
+      <br/><b>11. Job performance</b>
+      <br/>Per-role pipeline and top candidates.
+    </td>
+    <td>
+      <img src="docs/screenshots/12-job-edit.png" alt="Job editing"/>
+      <br/><b>12. Job editing</b>
+      <br/>Create and edit postings in the app with validation.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <img src="docs/screenshots/13-analytics.png" alt="Analytics"/>
+      <br/><b>13. Analytics</b>
+      <br/>Trend, stage distribution, conversion funnel and job performance table.
+    </td>
+    <td>
+      <img src="docs/screenshots/14-candidate-detail.png" alt="Candidate detail"/>
+      <br/><b>14. Candidate detail</b>
+      <br/>Explainable score, stage buttons, notes and activity timeline.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="docs/screenshots/15-email-composer.png" alt="Email composer"/>
+      <br/><b>15. Email composer</b>
+      <br/>Templates, editable text, live preview, saved drafts and honest delivery status.
     </td>
   </tr>
 </table>
 
+---
 
-## 11. Project Structure
+## 11. Design System
+
+| Token | Value | Use |
+|---|---|---|
+| Warm off-white | `#F8F7F4` | Page background |
+| Soft ivory | `#F4F0E9` | Sidebar, soft surfaces |
+| Beige | `#E9E1D3` | Interview badge, accents |
+| Lavender | `#B8A9F5` | Gradient start, interactive accents |
+| Sky blue | `#91DDF3` | Gradient end, Applied stage |
+| Soft cyan | `#A4EAF1` | Highlights |
+| Charcoal | `#171717` | Text, primary pill buttons |
+| Navy | `#172B45` | Selected stage, links |
+| Muted grey | `#777777` | Decorative muted elements (body muted text uses a darker `#5C5C5C` for contrast) |
+
+**Typography:** Silkscreen for pixel display headings (used selectively), Manrope for the interface, Space Mono for small labels. Fonts live in `static/fonts/` (SIL Open Font License), so no CDN is needed.
+
+**Components:** black pill buttons, rounded white cards, soft pastel stage badges, score rings, CSS bar and donut charts, toasts, modal confirmations, skeleton and empty states. Tokens are at the top of `static/css/style.css`; the logo is `static/images/talentflow-mark.svg`.
+
+---
+
+## 12. Project Structure
 
 ```text
-hexaclicks-recruitment-system/
+talentflow-hr-recruitment-platform/
 ├── manage.py
 ├── requirements.txt
 ├── .env.example                  # environment template (copy to .env)
-├── config/                       # Django project package
-│   ├── settings.py               # env-driven settings, DRF config, security flags
-│   ├── urls.py                   # /django-admin/ + recruitment URLs
-│   └── wsgi.py
+├── config/                       # Django project package (settings, urls, wsgi)
 ├── recruitment/                  # core domain app
 │   ├── models.py                 # Job, CandidateApplication, StatusChange
-│   ├── views.py                  # careers, jobs, apply, track, HR dashboard, detail, composer, jobs admin
-│   ├── forms.py                  # ApplicationForm (dynamic position choices)
-│   ├── validators.py             # name, phone, LinkedIn, position, CV (extension, size, magic bytes)
-│   ├── services.py               # submit_application, duplicate check, reference, change_status
+│   ├── views.py                  # homepage, careers, jobs, apply, track, HR pages
+│   ├── forms.py                  # ApplicationForm, JobForm
+│   ├── validators.py             # name, phone, LinkedIn, position, CV checks
+│   ├── services.py               # submit_application, change_status, allowed_next
 │   ├── scoring.py                # rule-based match score (60/25/15)
+│   ├── analytics.py              # read-only metrics: KPIs, trend, funnel, timeline
 │   ├── queries.py                # shared filtering and sorting
 │   ├── permissions.py            # IsHRUser (DRF)
 │   ├── api_views.py, serializers.py, urls.py
 │   ├── job_data.py               # default jobs used by migration and seed command
-│   ├── templatetags/hc.py        # initials, score band and label helpers
+│   ├── templatetags/tf.py        # initials, score band, stage colours, donut helper
 │   ├── management/commands/seed_demo.py
-│   └── migrations/               # 0001 initial, 0002 jobs and scoring, 0003 seed jobs
+│   └── migrations/               # 0001 to 0005
 ├── notifications/                # communication app
 │   ├── models.py                 # Notification, EmailRecord
 │   ├── services.py               # acknowledgement + HR notification
 │   ├── composer.py               # email templates, drafts, send
-│   ├── ai.py                     # optional AI wording (validated, falls back safely)
-│   ├── context_processors.py     # unread count, HR phone
+│   ├── ai.py                     # optional AI wording (validated, safe fallback)
+│   ├── context_processors.py     # unread count, HR phone, brand
 │   └── templates/notifications/  # acknowledgement.txt, hr_notification.txt
-├── templates/                    # HTML templates (public site and HR shell)
+├── templates/                    # base.html, base_hr.html, home.html, hr_*.html, partials
 ├── static/
 │   ├── css/style.css             # design system
-│   ├── js/                       # application.js, dashboard.js, compose.js
-│   └── images/hexaclicks-logo.png
-├── tests/                        # test_applications, test_notifications, test_permissions, test_jobs_scoring
-├── docs/                         # architecture.md, workflow.md, workflow.svg, screenshots/, capture_screenshots.py
+│   ├── js/                       # app.js, application.js, compose.js
+│   ├── fonts/                    # Manrope, Silkscreen, Space Mono (woff2)
+│   └── images/                   # talentflow-mark.svg, showcase/ (homepage tour)
+├── tests/                        # applications, notifications, permissions, jobs and scoring, talentflow
+├── docs/                         # architecture.md, workflow.md, screenshots/, capture_screenshots.py, test_results.txt
 └── media/                        # uploaded CVs (not served publicly)
 ```
 
 | Path | Responsibility |
 |---|---|
-| `recruitment/services.py` | Single place for business rules; used by both HTML views and the API |
+| `recruitment/services.py` | Single home for business rules; used by HTML views and the API |
+| `recruitment/analytics.py` | All dashboard and analytics numbers, computed from stored records |
 | `recruitment/scoring.py` | Explainable score; no I/O, easy to unit test |
-| `notifications/composer.py` | Templates and honest send logic for HR emails |
-| `templates/base_hr.html` | HR app shell (sidebar, mobile menu) |
-| `recruitment/job_data.py` | Seed content for the default jobs |
+| `notifications/composer.py` | Email templates and honest send logic |
+| `templates/base_hr.html` | HR app shell (collapsible sidebar, search, mobile drawer) |
 
 ---
 
-## 12. Installation & Setup
+## 13. Installation & Setup
 
 ### Prerequisites
-
-- Python 3.10 or newer (Django 5 requires 3.10+)
+- Python 3.10 or newer
 - `pip` and `venv`
 - Git
 
@@ -629,8 +674,8 @@ hexaclicks-recruitment-system/
 
 ```bash
 # 1. Clone (replace with your repository URL)
-git clone https://github.com/<your-username>/hexaclicks-recruitment-system.git
-cd hexaclicks-recruitment-system
+git clone https://github.com/abdullahmran-101/talentflow-hr-recruitment-platform.git
+cd talentflow-hr-recruitment-platform
 
 # 2. Virtual environment
 python -m venv .venv
@@ -641,10 +686,9 @@ pip install -r requirements.txt
 
 # 4. Environment
 cp .env.example .env               # Windows: copy .env.example .env
-# edit .env (see Configuration)
 
-# 5. Database
-python manage.py migrate           # creates tables and seeds six jobs
+# 5. Database (creates tables and seeds six jobs)
+python manage.py migrate
 
 # 6. HR account (choose one)
 python manage.py createsuperuser   # superusers are staff, so they can use the HR area
@@ -655,48 +699,59 @@ HR_DEMO_PASSWORD="choose-a-password" python manage.py seed_demo
 python manage.py runserver
 ```
 
-There is a single Django process: the same server renders the pages and serves the API. No separate frontend build step exists.
-
 ### Access
 
 | URL | Purpose |
 |---|---|
-| `http://127.0.0.1:8000/` | Careers site |
-| `http://127.0.0.1:8000/jobs/` | Open jobs |
+| `http://127.0.0.1:8000/` | Homepage |
+| `http://127.0.0.1:8000/careers/` and `/jobs/` | Careers site and open jobs |
 | `http://127.0.0.1:8000/track/` | Track an application |
 | `http://127.0.0.1:8000/hr/login/` | HR sign in |
+| `http://127.0.0.1:8000/hr/` | HR workspace |
 | `http://127.0.0.1:8000/django-admin/` | Django admin |
 
-With the default console email backend, outgoing emails appear in the terminal running `runserver` and are labelled **Draft (not delivered)** in the interface.
+With the default console email backend, emails print in the `runserver` terminal and are labelled **Draft (not delivered)** in the interface.
+
+### Upgrading from the HexaClicks version
+Run `python manage.py migrate`. It renames stage labels (values are unchanged) and updates stored job text. Existing `HC-` references keep working for tracking; new ones are `TF-`.
 
 ---
 
-## 13. Configuration
+## 14. Configuration
 
-Settings are read from environment variables (`.env` is loaded by `python-dotenv`).
+Settings come from environment variables (`.env` is loaded by `python-dotenv`). See `.env.example`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `DJANGO_DEBUG` | `True` | Debug mode. When `False`, `DJANGO_SECRET_KEY` is mandatory and secure-cookie flags are enabled |
+| `DJANGO_DEBUG` | `True` | Debug mode. When `False`, `DJANGO_SECRET_KEY` is mandatory and secure-cookie flags turn on |
 | `DJANGO_SECRET_KEY` | none (dev key only if `DEBUG=True`) | Django secret key |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated hosts |
-| `SITE_URL` | `http://127.0.0.1:8000` | Used to build links in emails |
+| `SITE_URL` | `http://127.0.0.1:8000` | Builds links in emails |
 | `EMAIL_BACKEND` | console backend | Use `django.core.mail.backends.smtp.EmailBackend` for real delivery |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` | empty / `587` / `True` | SMTP settings |
-| `DEFAULT_FROM_EMAIL` | `HexaClicks Recruitment <recruitment@localhost.invalid>` | Sender address |
-| `HR_NOTIFICATION_EMAIL` | empty | If set, HR also receives an email for each new application |
-| `HR_PHONE` | set in `settings.py` | General HR contact number shown on the portal |
-| `GROQ_API_KEY` | empty | Enables optional AI wording help in the email composer. Without it the button is hidden and templates are used |
-| `GROQ_MODEL` | set in `settings.py` | Model identifier for that optional integration |
+| `DEFAULT_FROM_EMAIL` | `TalentFlow Recruitment <recruitment@localhost.invalid>` | Sender address |
+| `HR_NOTIFICATION_EMAIL` | empty | If set, HR gets an email per new application and it appears in the homepage contact section |
+| `HR_PHONE` | set in `settings.py` | HR contact number shown on the site |
+| `GROQ_API_KEY` | empty | Enables optional AI wording help in the composer |
+| `GROQ_MODEL` | set in `settings.py` | Model identifier for that integration |
 | `HR_DEMO_PASSWORD` | random | Password for the demo user created by `seed_demo` |
 
 Never commit `.env`. Delivery status is `sent` only when the configured backend name contains `smtp`.
 
 ---
 
-## 14. API Reference
+## 15. Routes & API Reference
 
-Base path: `/api/`. JSON responses. Authentication for protected endpoints: Django session or HTTP Basic (use HTTPS in production). HR endpoints require an active `is_staff` user.
+### Pages
+
+| Area | Routes |
+|---|---|
+| Public | `/`, `/get-started/`, `/careers/`, `/jobs/`, `/jobs/<slug>/`, `/apply/`, `/apply/success/<reference>/`, `/track/` |
+| HR (staff only) | `/hr/login/`, `/hr/`, `/hr/candidates/`, `/hr/pipeline/`, `/hr/analytics/`, `/hr/search/?q=`, `/hr/jobs/`, `/hr/jobs/new/`, `/hr/jobs/<slug>/`, `/hr/jobs/<slug>/edit/`, `/hr/applications/<id>/`, `/hr/applications/<id>/email/`, `/hr/applications/<id>/move/` (POST), `/hr/applications/<id>/resume/` |
+
+### REST API
+
+Base path `/api/`. JSON responses. Protected endpoints accept a Django session or HTTP Basic (use HTTPS in production) and require an active `is_staff` user.
 
 | Method | Endpoint | Description | Auth |
 |---|---|---|---|
@@ -704,7 +759,7 @@ Base path: `/api/`. JSON responses. Authentication for protected endpoints: Djan
 | `GET` | `/api/applications/` | List applications; filters `?q=`, `?position=`, `?status=` | HR |
 | `GET` | `/api/applications/<id>/` | Full detail with status history and notifications | HR |
 | `PATCH` | `/api/applications/<id>/status/` | Change status (`status`, optional `note`) | HR |
-| `POST` | `/api/applications/<id>/acknowledgement/` | Prepare (and optionally send) the acknowledgement (`send`, `use_ai`) | HR |
+| `POST` | `/api/applications/<id>/acknowledgement/` | Prepare (and optionally send) the acknowledgement | HR |
 | `GET` | `/api/applications/track/<reference>/` | Public tracking data | Public, throttled 60/hour |
 | `GET` | `/api/notifications/` | Latest 50 notifications; `?unread=1` | HR |
 
@@ -723,7 +778,7 @@ Success (`201`):
 
 ```json
 {
-  "application_reference": "HC-2026-0001",
+  "application_reference": "TF-2026-0001",
   "acknowledgement_status": "draft",
   "message": "Your application has been received."
 }
@@ -741,89 +796,116 @@ curl -u hr:password -X PATCH http://127.0.0.1:8000/api/applications/1/status/ \
 
 Valid status values: `received`, `under_review`, `shortlisted`, `interview_scheduled`, `rejected`, `hired`.
 
-> The job list, match score and email composer are available through the HTML interface. Scores appear in the list and detail API payloads (`match_score`, `score_breakdown`); there are no dedicated job or composer endpoints.
+> Jobs, analytics, the pipeline board and the email composer are available through the HTML interface; there are no dedicated REST endpoints for them.
 
 ---
 
-## 15. Security & Engineering Practices
+## 16. Security & Engineering Practices
 
 ### Implemented
 
 | Area | Practice |
 |---|---|
 | Authentication | Django session login for HR; inactive and non-staff users are blocked |
-| Authorization | `hr_required` decorator on every HR view; `IsHRUser` on HR API endpoints; non-staff receive 403 |
-| Input validation | Shared validators for name, phone, LinkedIn URL, position (must be an open job), length limits, consent required |
-| File upload safety | Extension allow-list (PDF, DOC, DOCX), 2 MB limit, file signature (magic bytes) check, CVs stored outside static serving and downloaded only through a permission-checked view |
-| Data integrity | Atomic save of application plus first status entry; partial unique constraint prevents duplicate active applications |
-| Error handling | Email, notification and scoring failures are logged and recorded, never surfaced as lost applications |
-| Honest delivery state | `sent` is recorded only for real SMTP acceptance |
-| Privacy | HR notes and match scores are not exposed on candidate pages or the public tracking endpoint |
-| API protection | Scoped throttling on public endpoints (`apply` 30/h, `track` 60/h), CSRF on HTML forms |
-| Secrets | Configuration from environment; refuses to start with `DEBUG=False` and no secret key; secure cookies and `nosniff` when not in debug |
-| Modularity | Business rules in `services.py` and `scoring.py`, shared by views and API |
-| Testing | 42 automated tests (see below) |
+| Authorization | `hr_required` on every HR view (including the pipeline move endpoint); `IsHRUser` on HR API endpoints; non-staff receive 403 |
+| Input validation | Shared validators for name, phone, LinkedIn, position (must be an open job), length limits, consent. Job form validates unique title and required skills |
+| File upload safety | Extension allow-list (PDF, DOC, DOCX), 2 MB limit, file signature check, CVs downloaded only through a permission-checked view |
+| Data integrity | Atomic save of application plus first status entry; partial unique constraint prevents duplicate active applications; transitions enforced server-side, never trusted from the browser |
+| Error handling | Email, notification and scoring failures are logged and recorded, never lost applications. Branded 403, 404 and 500 pages |
+| Honest delivery state | `sent` only for real SMTP acceptance |
+| Privacy | HR notes and scores are not exposed on candidate pages or the tracking endpoint |
+| API protection | Scoped throttling on public endpoints, CSRF on HTML forms and on the drag-and-drop endpoint |
+| Secrets | Configuration from environment; refuses to start with `DEBUG=False` and no secret key |
+| Front-end safety | Toast text is inserted as text, not HTML. Fonts are self-hosted, so pages make no third-party requests |
+| Accessibility | Skip link, visible focus states, labelled controls, keyboard-accessible "Move to" alternative to drag and drop, `prefers-reduced-motion` support |
 
 ### Recommended before production
-
 - Replace SQLite with PostgreSQL and add backups.
-- Serve static and media files through a proper web server or object storage; add a deployment configuration (WSGI server, HTTPS, HSTS).
+- Serve static and media files through a proper web server or object storage; add HTTPS and HSTS.
 - Add rate limiting and lockout on the HR login form.
 - Add virus scanning for uploaded CVs.
-- Move API auth to token-based or session-only (disable Basic auth) and add audit logging beyond status changes.
-- Add role separation (for example recruiter versus admin) and data-retention or deletion tooling for candidate data.
+- Disable Basic auth for the API or move to tokens; add broader audit logging.
+- Add role separation (recruiter versus admin) and data-retention or deletion tooling for candidate data.
 - Add CI to run the test suite on every commit.
 
 ---
 
-## 16. Testing
+## 17. Testing & Verification
 
 ```bash
-python manage.py test
+python manage.py test tests -v 2
 ```
 
-42 tests cover application submission and validation, duplicate handling, CV validation, status transition rules, notification and email behaviour (including honest delivery status), HR and API permissions, job pages, scoring and the email composer.
+**65 tests, all passing** (33 original plus 32 for the TalentFlow release). Coverage: application submission and validation, duplicates, CV validation, stage rules, notification and email behaviour, HR and API permissions, job pages, scoring, homepage and branding, pipeline moves (valid, illegal, final, non-AJAX), job create, edit, close and validation, analytics and empty-database rendering, global search and access control on every new HR route. The full per-test list is in `docs/test_results.txt`.
+
+**Browser verification (Playwright + Chromium):**
+- 43 scripted interactions: 42 passed. The 43rd failed only because debug mode shows Django's own 404 page; the branded 404 is covered by a unit test with debug off.
+- Covered: login, sidebar collapse persistence, `/` search shortcut, creating and closing a job with confirmation, a full candidate application, tracking by reference, select-based and drag-and-drop moves, refused backward moves, reject confirmation, notes, timeline, mobile drawer.
+- 31 pages loaded at desktop, tablet and mobile widths with zero console errors, failed requests or horizontal overflow.
+
+Other checks: `manage.py check` clean, no pending migrations, all templates compile, `pyflakes` clean.
+
+**Not verified:** real SMTP delivery and the optional AI wording feature (they need credentials).
 
 ---
 
-## 17. Future Roadmap
+## 18. Known Limitations
 
-These are **planned enhancements**, not existing features.
+- **No public HR registration**, by design. Staff accounts are created by an administrator. Multi-company use would need workspaces and per-company data separation first.
+- **Single-tenant:** all staff see all candidates.
+- **Jobs and applications are linked by title**, not a foreign key; a job's title is therefore locked after the first applicant.
+- **Interview scheduling** (calendar, slots) is not implemented.
+- **SQLite and local media storage** are for development and demos.
+- The match score is keyword-based and advisory; it does not understand context.
+- Pixel headings use Silkscreen, which has capital letters only.
+
+---
+
+## 19. Roadmap
+
+Planned enhancements, **not** existing features.
 
 | Area | Idea |
 |---|---|
-| Resume intelligence | Resume parsing and automatic skill extraction to pre-fill and enrich scoring |
+| Messaging | WhatsApp (Meta Cloud API) and SMS notifications with opt-in consent, stage-based message templates, delivery webhooks and a mock provider for local development |
+| Resume intelligence | Resume parsing and automatic skill extraction |
 | Matching | Semantic matching beyond keyword rules, with the same explainability |
 | Interview management | Slot proposals, calendar invitations and reminders |
 | Communication | Automatic status emails (opt-in), templates managed in the UI |
-| Analytics | Time-to-hire, funnel conversion, source tracking, exportable reports |
-| Access control | Granular roles and per-job hiring-team permissions |
-| Job management | Edit jobs in the HR UI instead of Django admin; foreign key between applications and jobs |
-| Platform | PostgreSQL, Docker, CI/CD, background task queue for emails |
+| Analytics | Source tracking, exportable reports |
+| Access control | Granular roles and per-job hiring teams |
+| Data model | Foreign key between applications and jobs |
+| Platform | PostgreSQL, Docker, CI/CD, background task queue |
 | Compliance | Retention policies, candidate data export and deletion |
 
 ---
 
-## 18. Contributing
+## 20. Contributing
 
 1. Fork the repository and create a feature branch.
-2. Keep business rules in `services.py` or `scoring.py`, not in views.
+2. Keep business rules in `services.py`, `scoring.py` or `analytics.py`, not in views.
 3. Add or update tests for any behaviour change and run `python manage.py test`.
 4. Do not commit `.env`, `db.sqlite3` or the `media/` folder.
 5. Open a pull request describing the change and how it was tested.
 
 ---
 
-## 19. License
+## 21. License
 
-No license file is currently included in the repository. Add a `LICENSE` file (for example MIT) before publishing publicly, and update this section accordingly.
+No license file is currently included. Add a `LICENSE` file (for example MIT) before publishing publicly, and update this section.
 
 ---
 
-## 20. Author & Contact
+## 22. Author & Contact
 
-**Abdullah Imran** , AI/ML Engineer, Lahore, Pakistan
+**Abdullah Imran**, AI/ML Engineer, Lahore, Pakistan
 
 - Email: abdullahmran96@gmail.com
 - LinkedIn: [linkedin.com/in/abdullah-imran-211658230](https://linkedin.com/in/abdullah-imran-211658230)
 - GitHub: [github.com/abdullahmran-101](https://github.com/abdullahmran-101)
+
+<div align="center">
+
+**TalentFlow** · Simplify Hiring. Discover Better Talent.
+
+</div>

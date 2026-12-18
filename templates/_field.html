@@ -1,5 +1,0 @@
-<div class="fgroup{% if field.errors %} has-error{% endif %}">
-  <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
-  {{ field }}
-  <p class="hint" id="hint_{{ field.name }}">{% if field.errors %}<span class="err" role="alert">{{ field.errors.0 }}</span>{% elif field.help_text %}{{ field.help_text }}{% endif %}</p>
-</div>
