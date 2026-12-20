@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="static/images/talentflow-mark.svg" width="84" alt="TalentFlow logo"/>
+<img src="docs/screenshots/banner.png" alt="TalentFlow: Hiring, Reimagined" width="100%"/>
 
 # TalentFlow
 
@@ -16,8 +16,6 @@ A Django platform with a public homepage and careers site for candidates, and a 
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-65%20passing-3e9d2c)
 ![Status](https://img.shields.io/badge/status-prototype-orange)
-
-<img src="docs/screenshots/01-homepage.png" alt="TalentFlow homepage" width="100%"/>
 
 </div>
 
@@ -240,7 +238,7 @@ flowchart TB
 ## 7. Recruitment Workflow
 
 <div align="center">
-<img src="docs/screenshots/workflow-diagram.png" alt="TalentFlow workflow diagram" width="90%"/>
+<img src="docs/screenshots/16.png" alt="TalentFlow workflow diagram" width="90%"/>
 </div>
 
 ```mermaid
@@ -381,6 +379,13 @@ flowchart TD
 
 ## 9. Database Design
 
+<div align="center">
+<img src="docs/screenshots/er-diagram.png" alt="TalentFlow database ER diagram" width="100%"/>
+</div>
+
+<details>
+<summary>Same diagram as editable Mermaid code</summary>
+
 ```mermaid
 erDiagram
     JOB {
@@ -472,6 +477,9 @@ erDiagram
     JOB ||..o{ CANDIDATE_APPLICATION : "position equals title (no FK)"
 ```
 
+</details>
+
+
 | Entity | Responsibility | Notes |
 |---|---|---|
 | `Job` | Open position with description and scoring inputs | Linked to applications by **title match**, not a foreign key. Six jobs are seeded by migration `0003_seed_jobs` |
@@ -494,36 +502,36 @@ erDiagram
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/01-homepage.png" alt="Homepage"/>
+      <img src="docs/screenshots/1.png" alt="Homepage"/>
       <br/><b>01. Homepage</b>
       <br/>Pixel-type hero, platform overview, features, how it works, product tour and call to action.
     </td>
     <td width="50%">
-      <img src="docs/screenshots/02-careers.png" alt="Careers"/>
+      <img src="docs/screenshots/2.png" alt="Careers"/>
       <br/><b>02. Careers</b>
       <br/>Open positions with team, location, type and experience at a glance.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/03-jobs.png" alt="Open jobs"/>
+      <img src="docs/screenshots/3.png" alt="Open jobs"/>
       <br/><b>03. Open jobs</b>
       <br/>Searchable job list with team filter and direct Apply buttons.
     </td>
     <td>
-      <img src="docs/screenshots/04-apply.png" alt="Application form"/>
+      <img src="docs/screenshots/4.png" alt="Application form"/>
       <br/><b>04. Application form</b>
       <br/>Structured form with validation, CV upload and explicit consent.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/05-track-application.png" alt="Track application"/>
+      <img src="docs/screenshots/5.png" alt="Track application"/>
       <br/><b>05. Track application</b>
       <br/>Candidates check their stage with a reference number. No account needed.
     </td>
     <td>
-      <img src="docs/screenshots/06-mobile-home.png" alt="Mobile homepage" width="260"/>
+      <img src="docs/screenshots/6.png" alt="Mobile homepage" width="260"/>
       <br/><b>06. Mobile homepage</b>
       <br/>Responsive layout with a mobile menu.
     </td>
@@ -535,55 +543,55 @@ erDiagram
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/07-hr-dashboard.png" alt="HR dashboard"/>
+      <img src="docs/screenshots/7.png" alt="HR dashboard"/>
       <br/><b>07. HR dashboard</b>
       <br/>KPIs, 30-day trend, stage donut, top matches, activity and insights.
     </td>
     <td width="50%">
-      <img src="docs/screenshots/08-candidates.png" alt="Candidates"/>
+      <img src="docs/screenshots/8.png" alt="Candidates"/>
       <br/><b>08. Candidates</b>
       <br/>Search, stage, role and score filters, sorting, pagination and score rings.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/09-pipeline-board.png" alt="Pipeline board"/>
+      <img src="docs/screenshots/9.png" alt="Pipeline board"/>
       <br/><b>09. Pipeline board</b>
       <br/>Drag-and-drop stages from Applied to Selected, with enforced rules.
     </td>
     <td>
-      <img src="docs/screenshots/10-jobs-management.png" alt="Jobs management"/>
+      <img src="docs/screenshots/10.png" alt="Jobs management"/>
       <br/><b>10. Jobs management</b>
       <br/>Job cards with applicant counts, average match, filters and publish or close.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/11-job-performance.png" alt="Job performance"/>
+      <img src="docs/screenshots/11.png" alt="Job performance"/>
       <br/><b>11. Job performance</b>
       <br/>Per-role pipeline and top candidates.
     </td>
     <td>
-      <img src="docs/screenshots/12-job-edit.png" alt="Job editing"/>
+      <img src="docs/screenshots/12.png" alt="Job editing"/>
       <br/><b>12. Job editing</b>
       <br/>Create and edit postings in the app with validation.
     </td>
   </tr>
   <tr>
     <td>
-      <img src="docs/screenshots/13-analytics.png" alt="Analytics"/>
+      <img src="docs/screenshots/13.png" alt="Analytics"/>
       <br/><b>13. Analytics</b>
       <br/>Trend, stage distribution, conversion funnel and job performance table.
     </td>
     <td>
-      <img src="docs/screenshots/14-candidate-detail.png" alt="Candidate detail"/>
+      <img src="docs/screenshots/14.png" alt="Candidate detail"/>
       <br/><b>14. Candidate detail</b>
       <br/>Explainable score, stage buttons, notes and activity timeline.
     </td>
   </tr>
   <tr>
     <td colspan="2">
-      <img src="docs/screenshots/15-email-composer.png" alt="Email composer"/>
+      <img src="docs/screenshots/15.png" alt="Email composer"/>
       <br/><b>15. Email composer</b>
       <br/>Templates, editable text, live preview, saved drafts and honest delivery status.
     </td>
